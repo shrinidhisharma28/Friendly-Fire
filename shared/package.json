@@ -1,0 +1,13 @@
+{
+  "name": "@ff/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "build": "tsc src/index.ts --skipLibCheck --module esnext --moduleResolution bundler --target es2022 --outDir dist --declaration --strict"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}
