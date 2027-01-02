@@ -1,5 +1,9 @@
 # Friendly Fire · Jungle Arena
 
+## Moss vs Fox
+
+Tap the two rivals on the title screen or focus them with Tab and press Enter to clash swords. The new emblem, open meadow, simplified game lodge and moonlit camp are bundled locally. The Hangman hunter and Reaction Battle buzzer appear on both the shelves and game setup screens. Your existing player identities and all 15 games stay available.
+
 ## Try the updated arena
 
 On the home screen select **Play Games**, enter a name, then choose one of the 12 animals. Use the shelf arrows or search to find **Quiz Battle**. Create a room and share a link from the invite stump. Each player marks themselves ready, including the host. Start Match works as soon as all joined players are ready and the minimum is met.

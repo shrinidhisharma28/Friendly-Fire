@@ -54,8 +54,8 @@
 }
 .world:is(.shelves, .journal)::before {
   background:
-    linear-gradient(#150e0570, #18100528),
-    url(/jungle/lodge.webp) center/cover;
+    linear-gradient(#180c0344, #15070430),
+    url(/jungle/lodge.webp) center/100% 100%;
 }
 .world:is(.match, .victory)::before {
   background:
@@ -393,16 +393,16 @@ dialog.panel {
 }
 .wordmark {
   position: absolute;
-  top: 6%;
+  top: 8%;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  font-size: min(13vw, 22svh);
+  font-size: min(13vw, 16.5svh, 165px);
   line-height: 0.74;
   text-transform: uppercase;
   letter-spacing: 0.01em;
   color: #fff4cf;
-  --edge: clamp(9px, 1.2vw, 21px);
+  --edge: 0.115em;
   -webkit-text-stroke: var(--edge) #06231e;
   paint-order: stroke fill;
   text-shadow: none;
@@ -413,6 +413,7 @@ dialog.panel {
   color: #ffad16;
   font-size: 1.25em;
   letter-spacing: 0.035em;
+  margin-top: 0.015em;
   line-height: 0.72;
   position: relative;
 }
@@ -425,47 +426,160 @@ dialog.panel {
   color: transparent;
   -webkit-text-stroke: 0;
 }
+.wordmark > span > span {
+  display: inline-block;
+  transform-origin: bottom center;
+}
+.wordmark > span > span:nth-child(1) {
+  transform: translateY(0.14em) rotate(-8deg);
+}
+.wordmark > span > span:nth-child(2) {
+  transform: translateY(0.068em) rotate(-5deg);
+}
+.wordmark > span > span:nth-child(3) {
+  transform: translateY(0.025em) rotate(-3deg);
+}
+.wordmark > span > span:nth-child(6) {
+  transform: translateY(0.025em) rotate(3deg);
+}
+.wordmark > span > span:nth-child(7) {
+  transform: translateY(0.068em) rotate(5deg);
+}
+.wordmark > span > span:nth-child(8) {
+  transform: translateY(0.14em) rotate(8deg);
+}
+.wordmark > span {
+  display: block;
+  white-space: nowrap;
+}
 .duel {
   position: absolute;
   left: 50%;
-  bottom: 26%;
+  bottom: 28%;
   transform: translateX(-50%);
+  width: min(88vw, 83svh, 900px);
+  aspect-ratio: 2.8;
+  border: 0;
+  padding: 0;
+  background: none;
   display: flex;
-  align-items: end;
   justify-content: space-between;
-  width: min(47vw, 87svh);
-  pointer-events: none;
+  align-items: end;
+  isolation: isolate;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
 }
-.mascot {
-  width: 37%;
+.sunrise :focus-visible {
+  outline: 3px dashed var(--ink);
+}
+.fighter {
+  flex: 0 0 42%;
   aspect-ratio: 1;
   position: relative;
-  filter: drop-shadow(0 3px #241c12);
+  --step: 1;
+  --foot: 54%;
 }
-.mascot::before {
+.fox {
+  --step: -1;
+  --foot: 46%;
+}
+.fighter::before,
+.fighter::after {
   content: '';
-  width: 80%;
-  height: 10%;
   position: absolute;
-  bottom: 5%;
-  left: 10%;
-  background: #4528078a;
+}
+.fighter::before {
+  width: 75%;
+  height: 10%;
+  bottom: 7%;
+  left: var(--foot);
+  background: #183c22a6;
   border-radius: 50%;
-  z-index: -1;
+  transform: translateX(-50%);
 }
-.mascot .avatar {
-  animation: float 1.5s steps(4) infinite alternate;
-  transform-origin: bottom;
-  pointer-events: auto;
+.fighter::after {
+  inset: 0;
+  background: url(/jungle/duel.webp) left center/200% 100% no-repeat;
+  transform-origin: var(--foot) 88%;
+  animation: stance 1.1s steps(5) infinite alternate;
 }
-.tiger {
-  transform: scaleX(-1);
+.fox::after {
+  background-position: right center;
+  animation-delay: -0.85s;
 }
-.tiger .avatar {
-  animation-delay: -1.25s;
+.duelMark {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  font: 400 10.5cqw/1 var(--head);
+  color: #ffdb4d;
+  -webkit-text-stroke: 0.105em #131e21;
+  paint-order: stroke fill;
+  text-shadow: 0 0.055em #151820;
 }
-.mascot .avatar:hover {
-  animation: hop 0.45s steps(7);
+.duel:hover .duelMark {
+  color: #fffaa3;
+}
+.duel.clash .fighter::before {
+  animation: footwork 0.54s steps(9);
+}
+@keyframes footwork {
+  18% {
+    transform: translateX(calc(-50% - var(--step) * 4%));
+  }
+  42%,
+  53% {
+    transform: translateX(calc(-50% + var(--step) * 33%)) scale(0.9);
+  }
+}
+.duel.clash .fighter::after {
+  animation: parry 0.54s steps(9);
+}
+.clash .duelMark {
+  opacity: 0;
+}
+.duel.clash::after {
+  content: '';
+  position: absolute;
+  width: 13%;
+  left: 43%;
+  top: 24%;
+  aspect-ratio: 1;
+  background: #fff7be;
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 39%);
+  animation: spark 0.54s steps(8);
+}
+@keyframes stance {
+  to {
+    transform: scaleY(0.975) translateX(calc(var(--step) * 1%));
+  }
+}
+@keyframes parry {
+  18% {
+    transform: translateX(calc(var(--step) * -3%));
+  }
+  42%,
+  53% {
+    transform: translateX(calc(var(--step) * 25%)) translateY(-3%);
+  }
+  75% {
+    transform: translateX(calc(var(--step) * -1%));
+  }
+}
+@keyframes spark {
+  0%,
+  30%,
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  44%,
+  52% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 .firelight,
 .rays {
@@ -533,7 +647,7 @@ dialog.panel {
 }
 .homeActions {
   position: absolute;
-  inset: 76% 0 auto;
+  inset: 74% 0 auto;
   display: grid;
   justify-items: center;
   gap: clamp(10px, 2.3svh, 26px);
@@ -542,9 +656,9 @@ dialog.panel {
   gap: clamp(14px, 2vw, 35px);
 }
 .homeActions .btn {
-  min-width: min(26vw, 45svh);
-  height: min(11svh, 102px);
-  font-size: min(3.55vw, 6svh);
+  min-width: min(25vw, 39svh, 385px);
+  height: min(10svh, 96px);
+  font-size: min(3.5vw, 5.6svh, 54px);
   border-width: 5px;
   border-radius: 12px;
   gap: 0.4em;
@@ -566,7 +680,7 @@ dialog.panel {
   height: 0.88em;
 }
 .rankLink {
-  font-size: min(3vw, 5svh);
+  font-size: min(3vw, 4.45svh, 42px);
   background: transparent;
   border: none;
   box-shadow: none;
@@ -790,6 +904,9 @@ dialog.panel {
   color: var(--lime);
 }
 @media (max-width: 1020px) {
+  .world:is(.shelves, .journal)::before {
+    background-size: cover;
+  }
   .shelves .brand span {
     display: none;
   }
@@ -808,11 +925,11 @@ dialog.panel {
     background-size: max(100%, 125svh) 100%;
   }
   .wordmark {
-    font-size: min(19vw, 19svh);
+    font-size: min(20vw, 14svh);
     top: 14%;
   }
   .duel {
-    width: min(70vw, 79svh);
+    width: min(91vw, 78svh);
   }
   .homeActions .btn {
     font-size: 4.5vw;
@@ -961,19 +1078,18 @@ dialog.panel {
   }
   .wordmark {
     top: 17%;
-    font-size: 24vw;
-    --edge: 12px;
+    font-size: min(24vw, 15svh);
     line-height: 0.83;
   }
   .duel {
-    width: 101%;
-    bottom: 28%;
+    width: 99%;
+    bottom: 31.5%;
   }
-  .mascot {
-    width: 36%;
+  .playerTag img {
+    width: 34px;
   }
   .homeActions {
-    inset: 75% 0 auto;
+    inset: 72% 0 auto;
     gap: 18px;
   }
   .homeActions .center {
@@ -1005,7 +1121,7 @@ dialog.panel {
     min-height: 340px;
   }
   .homeActions {
-    top: 74%;
+    top: min(74%, calc(100% - 100px));
     gap: 3px;
   }
   .homeActions .btn {
@@ -1013,12 +1129,12 @@ dialog.panel {
     border-width: 3px;
   }
   .wordmark {
-    font-size: min(16vw, 21svh);
+    font-size: min(13vw, 16svh);
     top: 6%;
     --edge: 9px;
   }
   .rankLink {
-    min-height: 36px;
+    min-height: 44px;
     font-size: 25px;
   }
   .hud {
@@ -1131,19 +1247,6 @@ body.still *::before {
   }
 }
 @media (max-width: 520px) and (orientation: portrait) {
-  .wordmark {
-    top: 18.75%;
-  }
-  .sunrise::before {
-    content: '';
-    position: absolute;
-    top: 8.5%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(18vw, 10svh);
-    aspect-ratio: 1;
-    background: url(/jungle/crest.webp) center/contain no-repeat;
-  }
   .lodgeTools {
     gap: 8px;
     margin: 8px auto 16px;
@@ -1182,71 +1285,7 @@ body.still *::before {
     width: 42px;
   }
 }
-@media (min-aspect-ratio: 3/2) and (min-width: 950px) {
-  .homeActions {
-    position: static;
-  }
-  .homeActions > .center {
-    position: absolute;
-    top: 76%;
-    inset-inline: 0;
-  }
-  .homeActions .rankLink {
-    position: absolute;
-    top: 89.5%;
-  }
-  .homeActions .btn:hover,
-  .homeActions .rankLink:hover {
-    transform: none;
-    filter: none;
-    color: #fff;
-  }
-  .homeActions .playBtn:hover {
-    color: #184d24;
-    background: #dbff69;
-  }
-  .homeActions .secondary:hover {
-    background: #125d3f;
-  }
-  .homeActions .playBtn::before,
-  .homeActions .rankLink::before {
-    content: '↗';
-    font:
-      800 19px/1 Inter,
-      sans-serif;
-    position: fixed;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 3px solid #061b11;
-    background: #0b3b24;
-    color: #e3ff8a;
-    box-shadow:
-      inset 0 0 0 2px #e1cd76,
-      0 3px #041b14;
-    border-radius: 5px;
-    top: 55svh;
-    left: 15%;
-    text-shadow: none;
-  }
-  .homeActions .rankLink {
-    filter: none;
-  }
-  .homeActions .rankLink::before {
-    left: 90%;
-    top: 63svh;
-  }
-  .homeActions a:is(:hover, :focus-visible)::before {
-    color: var(--ink);
-    background: var(--lime);
-  }
-  .homeActions a:active:not(:disabled) {
-    transform: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .mascot .avatar:hover,
   .gamecard:is(:hover, :focus-visible) {
     transform: none;
   }
@@ -1288,5 +1327,28 @@ body[data-theme='Contrast'] .world:not(.home)::after {
   }
   .campHud .playerTag {
     padding-inline: 5px;
+  }
+}
+
+/* The two new landscape thumbnails share a vertically stacked atlas. */
+.art.specialArt > div {
+  background-image: url(/jungle/special.webp);
+  background-size: 100% 200%;
+  inset: -1px;
+}
+.specialArt .buzzer {
+  background-position: bottom;
+}
+.gate .split .art.specialArt {
+  aspect-ratio: 2;
+  max-height: none;
+}
+.gate .split:has(.settings) .art.specialArt > div {
+  inset: -1px;
+}
+@media (max-width: 900px) {
+  .gate .page .split:has(.settings) .art.specialArt {
+    max-height: none;
+    width: min(100%, 280px);
   }
 }

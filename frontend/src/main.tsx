@@ -70,7 +70,11 @@ function Header() {
           to="/profile"
           aria-label={me ? 'My profile' : 'Choose your player'}
         >
-          <Avatar i={me?.avatar ?? 0} size={42} />
+          {me ? (
+            <Avatar i={me.avatar} size={42} />
+          ) : (
+            <img src="/jungle/crest.webp" alt="" width="42" />
+          )}
           <span>{me?.name ?? 'Guest'}</span>
           {me ? (
             <i className={online ? 'online' : ''} title={online ? 'Online' : 'Offline'} />
@@ -133,23 +137,41 @@ function Header() {
     </header>
   )
 }
+function Duel() {
+  const [clash, setClash] = useState(false)
+  useEffect(() => {
+    if (!clash) return
+    const rest = window.setTimeout(() => setClash(false), 560)
+    return () => window.clearTimeout(rest)
+  }, [clash])
+  return (
+    <button
+      type="button"
+      className={'duel' + (clash ? ' clash' : '')}
+      aria-label="Make Moss and Fox clash swords"
+      onClick={() => setClash(true)}
+    >
+      <span className="fighter moss" />
+      <span className="duelMark" aria-hidden="true">
+        VS
+      </span>
+      <span className="fighter fox" />
+    </button>
+  )
+}
 function Home() {
   const room = useStore((s) => s.room)
   return (
     <section className="sunrise" aria-labelledby="homeTitle">
-      <div className="rays" aria-hidden="true" />
-      <h1 id="homeTitle" className="wordmark">
-        <span>Friendly</span> <em>Fire</em>
+      <h1 id="homeTitle" className="wordmark" aria-label="Friendly Fire">
+        <span aria-hidden="true">
+          {Array.from('Friendly', (letter) => (
+            <span key={letter}>{letter}</span>
+          ))}
+        </span>
+        <em aria-hidden="true">Fire</em>
       </h1>
-      <div className="duel" aria-hidden="true">
-        <div className="mascot">
-          <Avatar i={0} size="100%" />
-        </div>
-        <div className="firelight" />
-        <div className="mascot tiger">
-          <Avatar i={1} size="100%" />
-        </div>
-      </div>
+      <Duel />
       <div className="homeActions">
         <div className="center">
           <Link className="btn playBtn" aria-label="Play Games" to="/lobby">

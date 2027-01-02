@@ -35,6 +35,13 @@ export function Sound() {
   )
 }
 export function Art({ n }: { n: number }) {
+  if (n === games.hang.image || n === games.reaction.image) {
+    return (
+      <div className="art specialArt" aria-hidden="true">
+        <div className={n === games.hang.image ? 'hunter' : 'buzzer'} />
+      </div>
+    )
+  }
   // The artwork follows registry order rather than the legacy image numbers.
   const slot = [0, 6, 13, 8, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 14, 15, 16, 17][n]
   const index = slot % 6
