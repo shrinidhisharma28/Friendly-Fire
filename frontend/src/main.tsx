@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client'
 import {
   BrowserRouter,
   Link,
-  NavLink,
   Navigate,
   Routes,
   Route,
@@ -18,160 +17,156 @@ import {
   ArrowRight,
   Gamepad2,
   UsersRound,
-  Flame,
-  LogIn,
-  Menu,
-  X,
+  Settings,
+  HelpCircle,
+  Play,
+  Pencil,
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Search,
   Plus,
   DoorOpen,
-  ShieldCheck,
-  Radio,
   Trophy,
 } from 'lucide-react'
-import { games, ids, gameId, type User, type Id } from '@ff/shared'
-import { initialize, useStore, send, api, login, failure } from './state'
-import { Avatar, Sound, Art, Card, count, Back, Loading } from './common'
+import { games, ids, gameId, type User } from '@ff/shared'
+import { initialize, useStore, send, api, login, failure, restore } from './state'
+import { Avatar, Sound, Art, Card, count, Back, Loading, Modal } from './common'
 import { Profile, Leaderboard } from './stats'
 import { Room } from './room'
 import '@fontsource-variable/inter/index.css'
-import '@fontsource-variable/space-grotesk/index.css'
 import './style.css'
-const featured: Id[] = ['ttt', 'chess', 'quiz', 'fleet']
-function Brand() {
-  return (
-    <Link className="brand" to="/">
-      <img src="/mark.svg" alt="" />
-      <span>
-        Friendly <em>Fire</em>
-      </span>
-    </Link>
-  )
-}
+import './jungle.css'
+import './camp.css'
 function Header() {
-  const { me, room } = useStore(),
-    [open, set] = useState(false),
-    loc = useLocation()
+  const { me, room, online } = useStore()
+  const [panel, set] = useState('')
+  const loc = useLocation()
+  const home = loc.pathname === '/'
+  const [still, freeze] = useState(localStorage.still === 'true')
   useEffect(() => {
-    set(false)
-    if (loc.hash)
-      requestAnimationFrame(() =>
-        document
-          .querySelector('footer')
-          ?.previousElementSibling?.scrollIntoView({ behavior: 'smooth' }),
-      )
-    else window.scrollTo(0, 0)
+    document.body.classList.toggle('still', still)
+    localStorage.still = String(still)
+  }, [still])
+  useEffect(() => {
+    set(loc.hash === '#how' ? 'How to play' : '')
+    window.scrollTo(0, 0)
   }, [loc])
+  if (loc.pathname === '/room' && room) return null
+  const close = () => set('')
   return (
-    <header>
-      <div className="wrap row">
-        <Brand />
-        <nav className={open ? 'open' : ''}>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/lobby">Games</NavLink>
-          <NavLink to="/leaderboard">Leaderboard</NavLink>
-          <Link to="/#how" onClick={() => set(false)}>
-            How to Play
-          </Link>
-        </nav>
-        <div className="flex items-center gap-3">
-          <Sound />
-          {me && (
-            <Link aria-label="My profile" to="/profile">
-              <Avatar i={me.avatar} />
-            </Link>
+    <header className={'hud ' + (home ? 'homeHud' : '')}>
+      {!home && (
+        <Link to="/" className="brand" aria-label="Friendly Fire home">
+          <img src="/jungle/crest.webp" alt="" />
+          <span>
+            Friendly <em>Fire</em>
+          </span>
+        </Link>
+      )}
+      {home && (
+        <Link
+          className="playerTag"
+          to="/profile"
+          aria-label={me ? 'My profile' : 'Choose your player'}
+        >
+          <Avatar i={me?.avatar ?? 0} size={42} />
+          <span>{me?.name ?? 'Guest'}</span>
+          {me ? (
+            <i className={online ? 'online' : ''} title={online ? 'Online' : 'Offline'} />
+          ) : (
+            <Pencil size={16} />
           )}
-          <Link className="btn compact" to={room ? '/room' : '/join'}>
-            <LogIn size={17} />
-            {room ? 'My Room' : 'Join Room'}
+        </Link>
+      )}
+      <div className="hudButtons">
+        {!home && me && (
+          <Link className="icon" aria-label="My profile" to="/profile">
+            <Avatar i={me.avatar} size={36} />
           </Link>
-          <button className="icon mobile" aria-label="Menu" onClick={() => set(!open)}>
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
+        )}
+        <Sound />
+        <button className="icon" aria-label="How to play" onClick={() => set('How to play')}>
+          <HelpCircle />
+        </button>
+        <button className="icon" aria-label="Settings" onClick={() => set('Settings')}>
+          <Settings />
+        </button>
       </div>
+      {panel && (
+        <Modal close={close} title={panel}>
+          <div className="stack">
+            {panel === 'How to play' ? (
+              <ol className="guide stack">
+                <li>
+                  <b>Pick an animal</b>Choose a nickname and a companion.
+                </li>
+                <li>
+                  <b>Meet your friends</b>Pick a game and create a room. Share the code, or enter a
+                  friend's code with Join Room.
+                </li>
+                <li>
+                  <b>Ready up</b>Everyone taps Ready Up. The host starts the match when all players
+                  are ready.
+                </li>
+              </ol>
+            ) : (
+              <label className="row">
+                Reduce motion
+                <input type="checkbox" checked={still} onChange={(e) => freeze(e.target.checked)} />
+              </label>
+            )}
+            <Link className="btn" to={room ? '/room' : '/lobby'} onClick={close}>
+              {room ? 'Return to room' : 'Play Games'}
+            </Link>
+            <div className="row">
+              <Link className="text" to="/profile" onClick={close}>
+                My profile
+              </Link>
+              <Link className="text" to="/leaderboard" onClick={close}>
+                Leaderboard
+              </Link>
+            </div>
+          </div>
+        </Modal>
+      )}
     </header>
   )
 }
 function Home() {
+  const room = useStore((s) => s.room)
   return (
-    <>
-      <section className="hero">
-        <div className="heroArt" />
-        <div className="wrap">
-          <div className="tag">
-            <span />
-            REAL-TIME MULTIPLAYER
-          </div>
-          <h1>
-            Play Together.
-            <br />
-            <em>Compete Forever.</em>
-          </h1>
-          <p>
-            Challenge your friends across 15 games in private rooms. No sign-up, just a room code.
-          </p>
-          <div className="actions">
-            <Link className="btn" to="/lobby">
-              <Gamepad2 /> Play Now <ArrowRight size={18} />
-            </Link>
-            <Link className="btn secondary" to="/join">
-              <LogIn size={19} /> Join Room
-            </Link>
-          </div>
+    <section className="sunrise" aria-labelledby="homeTitle">
+      <div className="rays" aria-hidden="true" />
+      <h1 id="homeTitle" className="wordmark">
+        <span>Friendly</span> <em>Fire</em>
+      </h1>
+      <div className="duel" aria-hidden="true">
+        <div className="mascot">
+          <Avatar i={0} size="100%" />
         </div>
-      </section>
-      <section className="wrap featured">
-        <div className="row">
-          <h2>
-            <Flame className="accent" fill="currentColor" />
-            Featured Games
-          </h2>
-          <Link to="/lobby" className="more">
-            View all games <ArrowRight size={17} />
+        <div className="firelight" />
+        <div className="mascot tiger">
+          <Avatar i={1} size="100%" />
+        </div>
+      </div>
+      <div className="homeActions">
+        <div className="center">
+          <Link className="btn playBtn" aria-label="Play Games" to="/lobby">
+            <Play fill="currentColor" />
+            Play Games
+          </Link>
+          <Link className="btn secondary" to={room ? '/room' : '/join'}>
+            <DoorOpen />
+            {room ? 'My Room' : 'Join Room'}
           </Link>
         </div>
-        <div className="cards">
-          {featured.map((id) => (
-            <Card key={id} id={id} featured />
-          ))}
-        </div>
-      </section>
-      <section className="wrap how" id="how">
-        <h2>How to Play</h2>
-        <div className="steps">
-          {[
-            [Gamepad2, 'Choose a game', 'Pick a nickname and avatar, then choose from 15 games.'],
-            [
-              ShieldCheck,
-              'Create a private room',
-              'Choose your settings and send the six-character code or invite link to friends.',
-            ],
-            [
-              Radio,
-              'Ready up together',
-              'Join with the code, mark yourself ready and let the host start the live match.',
-            ],
-          ].map(([Icon, title, desc], i) => (
-            <div key={i}>
-              <Icon />
-              <h3>{String(title)}</h3>
-              <p>{String(desc)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <footer>
-        <div className="wrap row">
-          <Brand />
-          <Link to="/leaderboard">
-            <Trophy size={16} />
-            Leaderboard
-          </Link>
-        </div>
-      </footer>
-    </>
+        <Link className="rankLink" aria-label="Leaderboard" to="/leaderboard">
+          <Trophy fill="#ffbe2e" color="#ffe592" />
+          Leaderboard
+        </Link>
+      </div>
+    </section>
   )
 }
 function Entry() {
@@ -214,7 +209,6 @@ function Entry() {
           />
         </label>
         <div>
-          Choose an avatar
           <AvatarPicker value={avatar} choose={set} />
         </div>
         <button className="btn" disabled={busy}>
@@ -230,15 +224,16 @@ function Lobby() {
   const currentRoom = useStore((s) => s.room)
   const [q, search] = useState(''),
     [category, filter] = useState('All games')
+  const [page, turn] = useState(0)
   const shown = ids.filter(
     (id) =>
       (category === 'All games' || games[id].category === category) &&
       games[id].name.toLowerCase().includes(q.trim().toLowerCase()),
   )
   return (
-    <div className="wrap page">
-      <div className="row flex-wrap gap-4">
-        <h1>Game Lobby</h1>
+    <div className="wrap page lodge">
+      <h1>Choose a Game</h1>
+      <div className="lodgeTools">
         <label className="search">
           <Search size={19} />
           <input
@@ -246,26 +241,78 @@ function Lobby() {
             type="search"
             placeholder="Search games"
             value={q}
-            onChange={(e) => search(e.target.value)}
+            onChange={(e) => {
+              search(e.target.value)
+              turn(0)
+            }}
           />
         </label>
-      </div>
-      <div className="filters">
-        {['All games', ...new Set(ids.map((id) => games[id].category))].map((c) => (
-          <button key={c} className={category === c ? 'selected' : ''} onClick={() => filter(c)}>
-            {c}
-          </button>
-        ))}
+        <span className="select">
+          <select
+            aria-label="Filter by category"
+            value={category}
+            onChange={(e) => {
+              filter(e.target.value)
+              turn(0)
+            }}
+          >
+            {['All games', ...new Set(ids.map((id) => games[id].category))].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+          <ChevronDown size={18} />
+        </span>
+        <Link className="btn compact" to={currentRoom ? '/room' : '/join'}>
+          <DoorOpen size={18} />
+          {currentRoom ? 'My Room' : 'Join Room'}
+        </Link>
       </div>
       {currentRoom && (
         <p className="mb-5">Leave your current room before selecting another game.</p>
       )}
       <div className="cards" inert={!!currentRoom}>
-        {shown.map((id) => (
+        {shown.slice(page * 6, page * 6 + 6).map((id) => (
           <Card key={id} id={id} />
         ))}
       </div>
-      {!shown.length && <p>No games match this search.</p>}
+      {!shown.length && <p className="panel">No games match this search.</p>}
+      <div className="shelfNav">
+        <Link className="btn compact secondary" to="/">
+          <ChevronLeft />
+          Back
+        </Link>
+        {shown.length > 6 && (
+          <div className="pages center">
+            <button
+              className="icon"
+              disabled={page === 0}
+              aria-label="Previous games"
+              onClick={() => turn(page - 1)}
+            >
+              <ChevronLeft />
+            </button>
+            {Array.from({ length: Math.ceil(shown.length / 6) }, (_, n) => (
+              <button
+                key={n}
+                aria-label={'Page ' + (n + 1)}
+                aria-current={n === page ? 'page' : undefined}
+                onClick={() => turn(n)}
+              >
+                <i />
+              </button>
+            ))}
+            <button
+              className="icon"
+              disabled={(page + 1) * 6 >= shown.length}
+              aria-label="Next games"
+              onClick={() => turn(page + 1)}
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        )}
+        <span>{shown.length} games</span>
+      </div>
     </div>
   )
 }
@@ -295,6 +342,21 @@ function Join() {
           minLength={6}
           maxLength={6}
           value={value}
+          autoComplete="off"
+          autoCapitalize="characters"
+          onPaste={(e) => {
+            const pasted = e.clipboardData
+              .getData('text')
+              .trim()
+              .split('/')
+              .pop()!
+              .toUpperCase()
+              .replace(/[^A-Z0-9]/g, '')
+            if (pasted.length === 6) {
+              e.preventDefault()
+              set(pasted)
+            }
+          }}
           onChange={(e) => set(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
         />
         <button className="btn" disabled={!online || value.length !== 6}>
@@ -346,68 +408,96 @@ function Detail({ create = false }: { create?: boolean }) {
   )
 }
 function App() {
-  const { me, ready, room, online } = useStore(),
+  const { me, ready, room, online, connection } = useStore(),
     loc = useLocation()
-  const content = !ready ? (
-    <div className="wrap page">
-      <Loading />
-    </div>
-  ) : !me ? (
-    <Entry />
-  ) : room && !['/room', '/profile', '/lobby'].includes(loc.pathname) ? (
-    <Navigate to="/room" replace />
-  ) : (
-    <Routes>
-      <Route path="/lobby" element={<Lobby />} />
-      <Route path="/join/:code?" element={<Join />} />
-      <Route path="/game/:id/join" element={<Join />} />
-      <Route path="/game/:id" element={<Detail />} />
-      <Route path="/create/:id" element={<Detail create />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route
-        path="/room"
-        element={
-          room ? (
-            <Room room={room} me={me} />
-          ) : online ? (
-            <Navigate replace to="/lobby" />
-          ) : (
-            <Loading />
-          )
-        }
-      />
-      <Route path="*" element={<Navigate to="/lobby" />} />
-    </Routes>
-  )
+  const home = loc.pathname === '/'
+  const inRoom = loc.pathname === '/room' && !!room
+  const scene = home
+    ? 'home'
+    : inRoom
+      ? !room.gameView
+        ? 'camp'
+        : room.status === 'FINISHED'
+          ? 'victory'
+          : 'match'
+      : loc.pathname === '/lobby' && me
+        ? 'shelves'
+        : loc.pathname === '/profile' || loc.pathname === '/leaderboard'
+          ? 'journal'
+          : 'gate'
+  const content =
+    !ready || (!me && connection === 'lost') ? (
+      <div className="wrap page">
+        <Loading />
+      </div>
+    ) : !me ? (
+      <Entry />
+    ) : room && !['/room', '/profile', '/lobby'].includes(loc.pathname) ? (
+      <Navigate to="/room" replace />
+    ) : (
+      <Routes>
+        <Route path="/lobby" element={<Lobby />} />
+        <Route path="/join/:code?" element={<Join />} />
+        <Route path="/game/:id/join" element={<Join />} />
+        <Route path="/game/:id" element={<Detail />} />
+        <Route path="/create/:id" element={<Detail create />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route
+          path="/room"
+          element={
+            room ? (
+              <Room room={room} me={me} />
+            ) : online ? (
+              <Navigate replace to="/lobby" />
+            ) : (
+              <Loading />
+            )
+          }
+        />
+        <Route path="*" element={<Navigate to="/lobby" />} />
+      </Routes>
+    )
   return (
     <MotionConfig reducedMotion="user">
-      <Header />
-      {me && !online && (
-        <div className="offline">
-          Disconnected · <button onClick={() => login(me)}>Reconnect</button>
-        </div>
-      )}
-      {room && loc.pathname !== '/room' && (
-        <Link className="banner" to="/room">
-          Return to room {room.code} <ArrowRight size={15} />
-        </Link>
-      )}
-      <motion.main
-        key={loc.pathname}
-        initial={{ opacity: 0.5 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
-      >
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="*" element={content} />
-        </Routes>
-      </motion.main>
-      <Toaster
-        position="bottom-center"
-        toastOptions={{ style: { background: '#223047', color: 'white' } }}
-      />
+      <div className={'world ' + scene}>
+        <Header />
+        {!home && connection === 'restoring' && (
+          <div className="banner" role="status">
+            Restoring your session…
+          </div>
+        )}
+        {me && connection === 'connecting' && (
+          <div className="banner" role="status">
+            Connecting to the arena…
+          </div>
+        )}
+        {connection === 'lost' && (
+          <div className="offline">
+            Disconnected · <button onClick={() => (me ? login(me) : restore())}>Reconnect</button>
+          </div>
+        )}
+        {room && !home && loc.pathname !== '/room' && (
+          <Link className="banner" to="/room">
+            Return to room {room.code} <ArrowRight size={15} />
+          </Link>
+        )}
+        <motion.main
+          key={loc.pathname}
+          initial={false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="*" element={content} />
+          </Routes>
+        </motion.main>
+        <Toaster
+          position="top-center"
+          toastOptions={{ style: { pointerEvents: 'none', background: '#103D31', color: 'white' } }}
+        />
+      </div>
     </MotionConfig>
   )
 }

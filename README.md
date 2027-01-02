@@ -1,9 +1,17 @@
-# Friendly Fire
+# Friendly Fire · Jungle Arena
+
+## Try the updated arena
+
+On the home screen select **Play Games**, enter a name, then choose one of the 12 animals. Use the shelf arrows or search to find **Quiz Battle**. Create a room and share a link from the invite stump. Each player marks themselves ready, including the host. Start Match works as soon as all joined players are ready and the minimum is met.
+
+Quick Mix starts with five questions at eight seconds each. Choose a different category to access the original difficulty settings. Use keys 1–4 or tap an answer. Check the recap under the final board. Settings include reduced motion and sound controls.
+
+## Local installation
 
 Play 15 real-time games in private rooms. Install Node.js 22.14+ (24 recommended), npm and MongoDB 7+ or Docker. From the project root, install dependencies and create both environment files. These commands work in PowerShell and Bash.
 
 ```sh
-npm install
+npm ci --include=dev
 node -e "const fs=require('node:fs');for(const p of ['','frontend/'])if(!fs.existsSync(p+'.env'))fs.writeFileSync(p+'.env',fs.readFileSync(p+'.env.example','utf8').replace('replace-with-a-secure-random-secret',require('node:crypto').randomBytes(32).toString('hex')))"
 ```
 
@@ -32,3 +40,17 @@ npm start
 ```
 
 See [Operations](OPERATIONS.md) for deployment, testing and game policies.
+
+## Updating an existing copy
+
+Keep your existing environment files, Git history and hosting configuration. Copy these source files into the repository root. No new secret or database migration is needed. Run the build and deploy both the backend and frontend together during a quiet period. An older backend will reject the new Quick Mix settings. An in-memory game ends when its server restarts.
+
+To preview without a database, use the temporary local mode below from the repository root.
+
+```powershell
+npm run build
+$env:MEMORY_ONLY = "true"
+npm start
+```
+
+In Bash use `MEMORY_ONLY=true npm start` after building. Open http://localhost:5000. Temporary mode loses its data on restart. Use it only for local testing.

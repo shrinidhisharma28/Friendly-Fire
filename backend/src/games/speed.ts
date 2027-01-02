@@ -2,6 +2,7 @@ import { arithmetic } from '../data/arithmetic'
 import { randomInt } from 'node:crypto'
 import { Game, check, best, cell, shuffle } from './base'
 import type { Settings, Action } from '@ff/shared'
+import { quickDeck } from '../data/quick'
 import { bank } from '../data/quiz'
 abstract class Rounds extends Game {
   turn = -1
@@ -26,7 +27,7 @@ abstract class Rounds extends Game {
   reveal() {
     this.score()
     this.phase = 'Reveal'
-    this.after(this instanceof Quiz ? 4500 : 2400)
+    this.after(this instanceof Quiz ? (this.s.category === 'Quick Mix' ? 2000 : 4500) : 2400)
   }
   complete() {
     return this.round >= +this.s.rounds
@@ -168,10 +169,18 @@ function questions(s: Settings) {
   ).slice(0, +s.rounds)
 }
 export class Quiz extends Rounds {
-  deck = questions(this.s)
+  deck: ReturnType<typeof questions>
+  questionIds: string[] = []
+  recap: { prompt: string; correct: string; explanation: string }[] = []
+  earned = this.players(() => 0)
   correct = this.players(() => 0)
-  constructor(n: number, s: Settings) {
+  constructor(n: number, s: Settings, previous: readonly string[] = []) {
     super(n, s)
+    if (s.category === 'Quick Mix') {
+      const rows = quickDeck(+s.rounds, previous)
+      this.questionIds = rows.map((q) => q.id)
+      this.deck = rows
+    } else this.deck = questions(s)
     this.begin()
   }
   begin() {
@@ -182,11 +191,15 @@ export class Quiz extends Rounds {
     return cell(a.at, 4)
   }
   score() {
+    const q = this.deck[this.round - 1]
+    this.recap.push({ prompt: q.prompt, correct: q.options[q.answer], explanation: q.explanation })
+    this.earned.fill(0)
     this.submitted.forEach((v, i) => {
       if (v === this.deck[this.round - 1].answer) {
         this.correct[i]++
-        this.points[i] +=
+        this.earned[i] =
           100 + Math.max(0, Math.round(50 * (1 - this.times[i] / (+this.s.timer * 1000))))
+        this.points[i] += this.earned[i]
       }
       this.metrics[i] = this.correct[i] + ' / ' + this.round + ' correct'
     })
@@ -199,7 +212,8 @@ export class Quiz extends Rounds {
       options,
       mine: this.submitted[i],
       locked: this.submitted.filter((v) => v >= 0).length,
-      ...(this.shown() ? { answer, explanation } : {}),
+      ...(this.shown() ? { answer, explanation, earned: this.earned[i] } : {}),
+      ...(this.winners ? { recap: this.recap } : {}),
     }
   }
 }

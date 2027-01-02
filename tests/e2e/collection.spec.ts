@@ -29,7 +29,7 @@ for (const id of ids.filter((id) => id !== 'ttt')) {
       await b.getByRole('button', { name: 'Join Room' }).click()
       await b.getByText('Ready Up').click()
       await a.getByText('Ready Up').click()
-      await a.getByText('Start Game').click()
+      await a.getByText('Start Match').click()
       for (const page of [a, b])
         await expect(page.locator('.boardPanel fieldset > :not(.skeleton)').first()).toBeVisible()
       const grid = a.locator('.boardPanel')

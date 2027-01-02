@@ -153,3 +153,42 @@ it('simultaneous answers use individual sequence numbers and personalized views'
   await emit(b, 'submit-choice', action(b, 0))
   expect(b.room!.gameView!.board).toMatchObject({ choices: [1, 0] })
 })
+
+it('guards quick rooms, invalidates readiness on edit and rejects stale quiz answers', async () => {
+  const { a, b } = await pair('quiz')
+  await emit(
+    a,
+    'update-room-settings',
+    { capacity: 4, settings: { category: 'Quick Mix', difficulty: 'Hard' } },
+    false,
+  )
+  await emit(a, 'player-ready', { ready: true })
+  await emit(a, 'update-room-settings', { capacity: 4, settings: { timer: 10 } })
+  expect(a.room!.players.every((p) => !p.ready)).toBe(true)
+  await start(a, b)
+  expect(a.room!.capacity).toBe(4)
+  expect(a.room!.gameView?.board).toEqual(b.room!.gameView?.board)
+  const first = action(a, 0)
+  await emit(a, 'submit-answer', first)
+  await emit(a, 'submit-answer', first, false)
+  await emit(b, 'get-room')
+  expect(b.room!.gameView?.board).not.toHaveProperty('answer')
+  await emit(b, 'submit-answer', action(b, 1))
+  expect(b.room!.gameView?.phase).toBe('Reveal')
+  await emit(a, 'get-room')
+  expect(a.room!.gameView?.board).toHaveProperty('explanation')
+})
+it('accepts ten unique guests using the same avatar and rejects an eleventh seat', async () => {
+  const a = await connect('Ranger')
+  await emit(a, 'create-room', { game: 'quiz', capacity: 10, settings: {} })
+  const people = [a]
+  for (let i = 1; i <= 10; i++) {
+    const p = await connect('Ranger ' + i)
+    await emit(p, 'join-room', { code: a.room!.code }, i < 10)
+    if (i < 10) people.push(p)
+  }
+  for (const p of people) await emit(p, 'player-ready', { ready: true })
+  await emit(a, 'start-game')
+  expect(a.room!.players).toHaveLength(10)
+  expect(a.room!.gameView?.phase).toBe('Answer')
+})

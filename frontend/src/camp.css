@@ -1,0 +1,1177 @@
+.campScene {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: url(/jungle/camp.webp) center/100% 100% no-repeat;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  text-align: center;
+}
+.campScene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#021a2033, transparent 48%, #0227180d 65%, #031b15c2 96%);
+  z-index: -1;
+}
+.campScene.lit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: lights 0.8s ease-out both;
+  background:
+    radial-gradient(circle at 87% 14%, #ffca6063, transparent 12%),
+    radial-gradient(circle at 15% 44%, #ffbf5666, transparent 11%);
+}
+@keyframes lights {
+  from {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+.campHud {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.campTitle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85svh;
+  margin-top: 2.8svh;
+  font-family: var(--head);
+  text-shadow: var(--outline);
+  pointer-events: none;
+}
+.campTitle h1 {
+  max-width: 60%;
+  font-size: clamp(47px, min(7.25vw, 11svh), 122px);
+  line-height: 0.95;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.08em var(--ink);
+  filter: drop-shadow(0 3px var(--ink));
+}
+.modeLine,
+.headcount,
+.campBottom [role='status'] {
+  font: clamp(23px, min(2.55vw, 4svh), 40px)/1 var(--head);
+  text-shadow: var(--outline);
+}
+.modeLine {
+  max-width: 90%;
+  font-size: clamp(21px, min(2.1vw, 3.5svh), 35px);
+  text-transform: capitalize;
+}
+.woodSign {
+  margin: 1.6svh auto 0.6svh;
+  position: relative;
+  background: var(--wood);
+  border: 4px solid #411f10;
+  box-shadow:
+    inset 0 4px #fff098,
+    inset 0 -5px #aa612e,
+    0 4px 0 #23190f;
+  border-radius: 9px;
+  text-shadow: none;
+  padding: 0.65svh 3.3vw 1svh;
+  pointer-events: auto;
+  color: #312011;
+}
+.woodSign::before,
+.woodSign::after {
+  content: '';
+  position: absolute;
+  top: -2svh;
+  left: 7%;
+  width: 12px;
+  height: 3.9svh;
+  border: 3px solid #492811;
+  background: repeating-linear-gradient(135deg, #8c4823 0 4px, #d9954c 4px 7px);
+}
+.woodSign::after {
+  left: auto;
+  right: 7%;
+}
+.woodSign span {
+  font-size: clamp(22px, 3.5svh, 38px);
+  line-height: 1;
+}
+.woodSign .code {
+  font: clamp(42px, min(6vw, 8.2svh), 90px)/1 var(--head);
+  gap: 15px;
+  letter-spacing: 0.07em;
+  color: #082e23;
+}
+.woodSign .code svg {
+  width: 0.49em;
+  height: 0.49em;
+  stroke-width: 2.6;
+}
+.woodSign:hover {
+  filter: brightness(1.1);
+}
+.rosterArea {
+  position: absolute;
+  inset: 43% 0 18%;
+  pointer-events: none;
+}
+.rosterArea > .firelight {
+  height: 80%;
+  width: 24%;
+  bottom: 18%;
+  animation: none;
+}
+.lit .rosterArea > .firelight {
+  animation: flicker 0.5s steps(3) infinite alternate;
+}
+.roster {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) 15vw repeat(2, 1fr);
+  margin: auto;
+  width: min(87vw, 155svh);
+  align-items: end;
+  height: 100%;
+  column-gap: 1vw;
+}
+.roster.slots2 {
+  width: min(60vw, 115svh);
+  grid-template-columns: 1fr 17vw 1fr;
+}
+.slots4 > .seat:nth-child(3),
+.slots3 > .seat:nth-child(3),
+.slots2 > .seat:nth-child(2) {
+  grid-column: 4;
+}
+.slots2 > .seat:nth-child(2) {
+  grid-column: 3;
+}
+.slots3 > .seat:nth-child(3) {
+  grid-column: 4/6;
+}
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  pointer-events: auto;
+  min-width: 0;
+  position: relative;
+  animation: arrive 0.35s steps(6);
+}
+@keyframes arrive {
+  from {
+    opacity: 0.5;
+    transform: translate(-15px, -10px);
+  }
+}
+.figure {
+  position: relative;
+  width: min(100%, 15.5vw, 25svh);
+  filter: drop-shadow(0 5px 0 #40270d58);
+}
+.actor {
+  aspect-ratio: 1;
+  line-height: 0;
+}
+.figure .avatar {
+  animation: float 1.65s steps(5) infinite alternate;
+}
+.seat:nth-child(even) .avatar {
+  animation-delay: -0.8s;
+}
+.prepared .figure {
+  animation: hop 0.5s steps(7);
+}
+.absent .figure {
+  opacity: 0.62;
+  filter: grayscale(0.8);
+}
+.hostCrown {
+  position: absolute;
+  width: 27%;
+  height: auto;
+  top: -14%;
+  left: 35%;
+  z-index: 1;
+  color: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.plate {
+  display: grid;
+  padding: 4px 9px 5px;
+  background: #062d22;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 2px #b0d585,
+    0 3px #041c15;
+  border-radius: 8px;
+  justify-items: center;
+  width: min(100%, 240px);
+  min-width: 0;
+  min-height: 56px;
+}
+.plate b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font: clamp(21px, min(2.35vw, 3.7svh), 34px)/1 var(--head);
+}
+.plate b span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.plate em {
+  font:
+    700 10px Inter,
+    sans-serif;
+  text-transform: uppercase;
+  color: #102b24;
+  background: var(--gold);
+  padding: 3px;
+}
+.plate small {
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 1.35;
+  gap: 4px;
+}
+.prepared .plate small,
+.inviteSeat .plate small {
+  color: var(--lime);
+}
+.inviteSeat {
+  width: 100%;
+}
+.inviteSeat:hover .plate,
+.inviteSeat:hover .stump {
+  color: var(--lime);
+  transform: translateY(-3px);
+}
+.stump {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(10vw, 15svh);
+  aspect-ratio: 1;
+  background: #092b27dd;
+  border: 4px dashed var(--paper);
+  border-radius: 43% 43% 20% 20%;
+  margin-bottom: 3.5svh;
+}
+.stump svg {
+  width: 60%;
+  height: 60%;
+  stroke-width: 3;
+}
+.stump::after {
+  content: '';
+  position: absolute;
+  left: -11%;
+  right: -11%;
+  bottom: -3.5svh;
+  height: 4svh;
+  background: repeating-linear-gradient(90deg, #7e411d 0 9%, #985225 9% 18%, #622f14 18% 22%);
+  border: 3px solid #462411;
+  box-shadow: inset 0 4px #ffce7b;
+  clip-path: var(--cut);
+}
+.campBottom {
+  margin-top: auto;
+  width: 100%;
+  padding: 0 2vw max(3svh, env(safe-area-inset-bottom));
+  z-index: 2;
+}
+.campBottom [role='status'] {
+  font-size: clamp(21px, 3.3svh, 32px);
+  margin-bottom: 1.4svh;
+  overflow-wrap: anywhere;
+}
+.campActions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.campActions .center {
+  gap: 1.2vw;
+}
+.campActions .btn {
+  min-height: clamp(54px, 8.5svh, 92px);
+  font-size: clamp(26px, min(3.3vw, 5.2svh), 50px);
+}
+.campActions .compact {
+  justify-self: start;
+  min-height: clamp(48px, 7.25svh, 76px);
+  font-size: clamp(22px, min(2.6vw, 4.2svh), 40px);
+}
+.campActions .compact:last-child {
+  justify-self: end;
+}
+.campActions .start:enabled {
+  box-shadow:
+    inset 0 4px #f9ffb1,
+    inset 0 -6px #79a91d,
+    0 5px var(--ink),
+    0 0 22px #bdff2480;
+}
+.campActions .compact b {
+  color: var(--lime);
+  font-size: 20px;
+}
+.campActions .start:disabled {
+  opacity: 1;
+  background: #21483a;
+  color: #bbcfb5;
+}
+.crowd .rosterArea {
+  inset: 42% 0 18%;
+}
+.crowd .roster {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: center;
+  row-gap: 2svh;
+}
+.crowd .figure {
+  width: min(10.5svh, 8vw);
+}
+.crowd .plate {
+  width: 100%;
+  min-height: 45px;
+  padding: 4px 8px 6px;
+}
+.crowd .plate b {
+  font-size: 21px;
+}
+.crowd .stump {
+  width: 6svh;
+  border-width: 2px;
+}
+.crowd .plate small {
+  font-size: 11px;
+}
+dialog:has(.chat) {
+  width: min(94vw, 450px);
+  margin-right: clamp(12px, 3vw, 60px);
+}
+dialog .chat {
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+}
+dialog .chat h3 {
+  display: none;
+}
+dialog .chat > div {
+  height: min(54dvh, 420px);
+}
+.room .columns {
+  gap: 25px;
+}
+.room h1 {
+  font-size: clamp(36px, 5vw, 62px);
+}
+.room .result .center {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.result .center .avatar {
+  animation: float 0.6s steps(4) infinite alternate;
+}
+.room .result h2 {
+  display: block;
+}
+.room aside {
+  min-width: 0;
+}
+.room .actions {
+  gap: 9px;
+}
+.room .gameStatus {
+  margin-bottom: 0;
+  gap: 5px;
+}
+.room .gameStatus small {
+  white-space: nowrap;
+}
+.room .boardPanel {
+  background: var(--panel);
+}
+.quizTeam {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 5%;
+  padding-top: 12px;
+  background:
+    linear-gradient(transparent 20%, #103d31),
+    url(/jungle/camp.webp) center 35% / cover;
+  border-radius: 4px;
+}
+.quizTeam div {
+  min-width: 0;
+  max-width: 23%;
+  display: grid;
+  justify-items: center;
+  font: 23px var(--head);
+  text-shadow: var(--outline);
+}
+.quizTeam span:last-child {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quizTeam a {
+  font-size: 15px;
+  text-decoration: underline;
+  padding: 10px;
+}
+.quizClock {
+  font: 26px var(--head);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.quizClock progress {
+  width: clamp(64px, 28cqw, 230px);
+  height: 17px;
+  appearance: none;
+  border: 2px solid #ffe299;
+  background: var(--ink);
+  accent-color: var(--lime);
+}
+.quizClock progress::-webkit-progress-bar {
+  background: var(--ink);
+}
+.quizClock progress::-webkit-progress-value {
+  background: var(--lime);
+}
+.quiz {
+  text-align: center;
+}
+.quiz > small,
+.answerInfo small {
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.quiz h2 {
+  display: flex;
+  justify-content: center;
+  font:
+    750 clamp(20px, 4.4cqw, 32px)/1.25 'Inter Variable',
+    sans-serif;
+  min-height: 3em;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.answers .answer {
+  border-radius: 7px;
+  background: #082b24;
+  box-shadow:
+    inset 0 0 0 2px #c2d78a,
+    0 4px var(--ink);
+  min-height: clamp(80px, 17cqw, 120px);
+  padding: 13px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: clamp(17px, 3.5cqw, 25px);
+}
+.answer b {
+  font: 32px var(--head);
+  color: var(--lime);
+}
+.answer span {
+  flex: 1;
+  text-align: center;
+}
+.answer.picked {
+  background: #164951;
+  box-shadow: inset 0 0 0 3px #76e9e1;
+}
+.answer.right {
+  background: #136035;
+  box-shadow: inset 0 0 0 3px var(--lime);
+}
+.answer.wrong {
+  background: #7b2e26;
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.answerInfo {
+  display: grid;
+  min-height: 70px;
+  align-content: center;
+  gap: 4px;
+  font-size: 15px;
+  padding-top: 14px;
+}
+.answerInfo strong {
+  color: var(--lime);
+}
+.quiz details {
+  padding-top: 14px;
+  text-align: left;
+}
+.quiz summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.review {
+  margin: 15px auto;
+}
+@container (max-width:450px) {
+  .answers.long {
+    grid-template-columns: 1fr;
+  }
+  .answers.long .answer {
+    min-height: 54px;
+  }
+  .answers {
+    gap: 10px;
+  }
+  .answers .answer {
+    position: relative;
+    padding: 23px 6px 12px;
+    font-size: 16px;
+  }
+  .answer b,
+  .answer svg {
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    font-size: 20px;
+  }
+  .answer svg {
+    left: auto;
+    right: 6px;
+    width: 17px;
+  }
+  .quizTeam div {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .campTitle {
+    margin-top: 84px;
+    gap: 6px;
+  }
+  .campScene {
+    min-height: 755px;
+    background-size: cover;
+  }
+  .campTitle h1 {
+    font-size: clamp(40px, 6.6vw, 60px);
+    max-width: 98%;
+  }
+  .campHud {
+    padding: 12px;
+  }
+  .campActions .btn {
+    font-size: 23px;
+    padding: 6px 15px;
+    min-height: 52px;
+  }
+  .campBottom {
+    padding-bottom: 3svh;
+  }
+  .campScene .plate b {
+    font-size: 22px;
+  }
+  .roster {
+    width: 95%;
+  }
+  .campScene .slots2 {
+    width: 78%;
+  }
+  .roster .figure {
+    width: min(100%, 19vw);
+  }
+  .campScene .rosterArea {
+    inset: 45% 0 18%;
+  }
+  .crowd .roster .figure {
+    width: 9svh;
+    max-width: 75%;
+  }
+}
+@media (max-width: 740px) {
+  .campScene {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    background-color: #06231d;
+    background-size: auto max(580px, 73svh);
+    background-position: 50% top;
+  }
+  .campScene::after {
+    background: linear-gradient(
+      transparent 37%,
+      #05231d00 43%,
+      #05231dee max(530px, 65svh),
+      #05231d max(570px, 70svh)
+    );
+  }
+  .campHud {
+    position: relative;
+  }
+  .campTitle {
+    margin: 0 0 2px;
+    gap: 4px;
+  }
+  .campTitle h1 {
+    font-size: clamp(34px, 10.5vw, 54px);
+    max-width: 100%;
+  }
+  .campTitle .modeLine {
+    font-size: 20px;
+    max-width: 99%;
+  }
+  .woodSign {
+    padding: 5px 24px;
+    margin: 1.8svh auto 0.7svh;
+  }
+  .woodSign span {
+    font-size: 21px;
+  }
+  .woodSign .code {
+    font-size: 39px;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .headcount {
+    font-size: 23px;
+  }
+  .campScene .rosterArea {
+    position: relative;
+    inset: auto;
+    margin: auto 0 0;
+    display: flex;
+    align-items: end;
+    min-height: max(270px, 38svh);
+    padding: 9px 0 8px;
+  }
+  .campScene .roster {
+    width: 96%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 4%;
+    align-content: end;
+    padding-block: 5px;
+  }
+  .campScene .roster > .seat {
+    grid-column: auto;
+  }
+  .campScene .roster.slots2 {
+    gap: 20%;
+    padding-bottom: 6svh;
+  }
+  .campScene .roster.slots2 .figure {
+    width: min(100%, 31vw);
+  }
+  .campScene .rosterArea .firelight {
+    display: none;
+  }
+  .campScene .roster:not(.slots2) .seat {
+    max-width: 94%;
+  }
+  .campScene .roster:not(.slots2) .seat:nth-child(even) {
+    margin-left: auto;
+    width: 100%;
+  }
+  .campScene .roster .figure {
+    width: clamp(67px, 10.7svh, 112px);
+  }
+  .plate {
+    min-height: 49px;
+  }
+  .campScene .roster .plate b {
+    font-size: 21px;
+  }
+  .stump {
+    width: 53px;
+    border-width: 2px;
+    margin-bottom: 26px;
+  }
+  .stump::after {
+    height: 26px;
+    bottom: -26px;
+  }
+  .campBottom {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(transparent, #061f1a 24%);
+    padding: 10px 10px max(14px, env(safe-area-inset-bottom));
+    margin-top: auto;
+  }
+  .campBottom [role='status'] {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+  .campActions {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+  .campActions .center {
+    grid-row: 1;
+    grid-column: 1/-1;
+    gap: 8px;
+  }
+  .campActions .btn {
+    flex: 1;
+    min-height: 50px;
+    gap: 5px;
+    font-size: 24px;
+    padding: 5px 8px;
+  }
+  .campActions .start {
+    flex: 1.35;
+  }
+  .campActions .btn.compact {
+    min-height: 44px;
+    font-size: 21px;
+    padding: 6px 12px;
+  }
+  .campActions .btn svg {
+    width: 18px;
+  }
+  .campScene.crowd .roster {
+    gap: 13px 6px;
+  }
+  .crowd .rosterArea {
+    padding-top: 26px;
+  }
+  .campScene.crowd .roster .seat {
+    flex-direction: row;
+    align-items: center;
+    max-width: 100%;
+    gap: 0;
+  }
+  .campScene.crowd .roster .figure {
+    flex: 0 0 44px;
+    margin-right: -9px;
+    z-index: 2;
+  }
+  .campScene.crowd .roster .plate {
+    padding-left: 11px;
+    flex: 1;
+  }
+  .campScene.crowd .roster .plate b {
+    font-size: 18px;
+    gap: 3px;
+  }
+  .crowd .plate small {
+    font-size: 10px;
+  }
+  .crowd .roster .stump {
+    display: none;
+  }
+  .campScene.crowd .roster .plate em {
+    font-size: 8px;
+  }
+  .crowd .hostCrown {
+    width: 22px;
+    top: -11px;
+  }
+  .room .columns {
+    margin-top: 18px;
+  }
+  .room.page {
+    padding-top: 16px;
+  }
+  .room .actions > .btn {
+    min-height: 44px;
+    font-size: 21px;
+    padding: 6px 10px;
+  }
+  .room .actions > .icon {
+    height: 44px;
+  }
+  .room .boardPanel {
+    padding: 14px;
+    gap: 12px;
+  }
+  .room h1 {
+    font-size: 36px;
+  }
+  .room .result .actions .btn {
+    flex: auto;
+  }
+  .quizRoom .boardPanel > .gameStatus {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .quizRoom .boardPanel > .gameStatus > strong {
+    display: none;
+  }
+  .quizTeam .avatar {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  .quizRoom .gameStatus small {
+    font-weight: 700;
+  }
+  .quizTeam {
+    border-radius: 0;
+    background:
+      linear-gradient(transparent 45%, var(--panel) 99%),
+      url(/jungle/camp.webp) center 32% / cover;
+    margin: -10px -10px 0;
+    padding: 16px 9px 8px;
+  }
+  .quizClock progress {
+    width: 34cqw;
+  }
+  .room .boardPanel .quiz h2 {
+    padding: 8px 0;
+    min-height: 3.5em;
+  }
+  dialog:has(.chat) {
+    margin: auto;
+    max-height: 88dvh;
+  }
+  dialog .chat > div {
+    height: min(46dvh, 300px);
+  }
+}
+@media (max-width: 375px) {
+  .campActions .btn {
+    font-size: 21px;
+  }
+  .campScene.crowd .roster .figure {
+    flex-basis: 34px;
+  }
+  .campScene.crowd .roster .plate {
+    padding-right: 5px;
+  }
+  .plate small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .campScene {
+    min-height: 455px;
+    height: auto;
+    background-size: 100% 100%;
+  }
+  .campHud {
+    position: absolute;
+  }
+  .campTitle {
+    margin-top: 8px;
+    gap: 3px;
+  }
+  .campTitle h1 {
+    font-size: 34px;
+    max-width: 52%;
+  }
+  .campTitle .modeLine,
+  .headcount {
+    font-size: 19px;
+  }
+  .woodSign {
+    padding: 2px 18px;
+    margin: 7px auto;
+  }
+  .woodSign .code {
+    font-size: 33px;
+    min-height: 40px;
+  }
+  .woodSign span {
+    display: none;
+  }
+  .campScene .rosterArea {
+    position: static;
+    margin-top: 20px;
+    min-height: 0;
+  }
+  .campScene .roster {
+    height: auto;
+    align-content: end;
+  }
+  .campScene .figure {
+    max-width: 82px;
+  }
+  .campScene .campBottom {
+    position: static;
+    padding-bottom: 12px;
+  }
+  .campScene .rosterArea .firelight {
+    display: none;
+  }
+  .campScene .campActions .btn {
+    min-height: 45px;
+    font-size: 20px;
+    padding: 5px 9px;
+  }
+  .campScene .campActions .btn svg {
+    width: 17px;
+  }
+  .campScene .campBottom [role='status'] {
+    font-size: 18px;
+  }
+  .campScene .roster.slots2 {
+    padding: 0;
+  }
+  .campScene .plate {
+    min-height: 43px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 870px) {
+  .room.page {
+    padding-top: 14px;
+  }
+  .room .columns {
+    margin-top: 15px;
+  }
+  .room .boardPanel {
+    padding: 20px;
+    gap: 12px;
+  }
+  .quizTeam {
+    padding-top: 5px;
+  }
+  .quizRoom .answer {
+    min-height: clamp(75px, 12svh, 104px);
+  }
+  .answerInfo {
+    padding-top: 9px;
+  }
+  .quizRoom .boardPanel .quiz h2 {
+    font-size: clamp(20px, 4cqw, 29px);
+  }
+  .room aside > .panel {
+    padding: 17px;
+    gap: 14px;
+  }
+  .room aside .chat > div {
+    height: 149px;
+  }
+  .room h1 {
+    font-size: 46px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 741px) {
+  .campScene {
+    min-height: max(350px, 100svh);
+  }
+  .campScene .rosterArea {
+    margin-top: auto;
+    padding: 0;
+  }
+  .campScene .woodSign {
+    margin: 6px auto 2px;
+  }
+  .campScene .campBottom {
+    margin-top: 4px;
+    padding-bottom: 8px;
+  }
+  .campScene .campTitle h1 {
+    font-size: 32px;
+  }
+  .campScene .campTitle {
+    margin-top: 6px;
+    gap: 1px;
+  }
+  .campScene .roster .figure {
+    width: min(21svh, 92px);
+  }
+  .campScene .plate {
+    min-height: 39px;
+    padding: 4px;
+  }
+  .campScene .plate b {
+    font-size: 18px;
+  }
+  .campScene .plate small {
+    font-size: 10px;
+  }
+  .campScene .crowd .figure {
+    width: 32px;
+  }
+  .campScene .stump {
+    width: 50px;
+  }
+  .campScene .campBottom [role='status'] {
+    margin-bottom: 4px;
+  }
+  .campScene .hostCrown {
+    top: -10%;
+  }
+  .quizRoom .columns {
+    margin-top: 6px;
+  }
+  .quizRoom .quizTeam {
+    display: none;
+  }
+  .quizRoom .boardPanel {
+    padding: 12px;
+    gap: 4px;
+  }
+  .quizRoom.page {
+    padding-top: 8px;
+  }
+  .quizRoom .live {
+    display: none;
+  }
+  .quizRoom .answers .answer {
+    min-height: 60px;
+    padding: 4px 10px;
+  }
+  .quizRoom .quiz h2 {
+    min-height: 42px;
+    font-size: 20px;
+  }
+  .quizRoom .answerInfo {
+    min-height: 40px;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+  }
+}
+@media (max-width: 740px) {
+  .campScene .slots4 .seat:first-child,
+  .campScene .slots4 .seat:nth-child(2) {
+    margin-bottom: 0;
+  }
+  .room .actions {
+    gap: 7px;
+  }
+  .room .actions .btn.compact {
+    font-size: 20px;
+  }
+  .quizRoom .boardPanel {
+    padding-bottom: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .room .actions .btn.compact {
+    font-size: 19px;
+    padding-inline: 8px;
+  }
+}
+.plate {
+  overflow: hidden;
+}
+.room .name {
+  max-width: 150px;
+}
+.room .result .item b {
+  color: var(--paper) !important;
+}
+.room .result .item {
+  gap: 6px;
+}
+.room aside .row > div:first-child {
+  min-width: 0;
+}
+.room aside .text-right {
+  flex: none;
+}
+.room .result .item > b:last-child {
+  white-space: nowrap;
+}
+.answers .answer {
+  position: relative;
+  justify-content: center;
+}
+@container (min-width:451px) {
+  .answers .answer {
+    padding-inline: 42px;
+  }
+  .answers .answer b,
+  .answers .answer svg {
+    position: absolute;
+    left: 12px;
+  }
+  .answers .answer svg {
+    left: auto;
+    right: 12px;
+  }
+}
+
+@media (min-width: 1021px) {
+  .crowd .roster {
+    width: min(96vw, 166svh);
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 15% repeat(3, minmax(0, 1fr));
+    column-gap: 1%;
+  }
+  .crowd .seat:nth-child(4),
+  .crowd .seat:nth-child(9) {
+    grid-column: 5;
+  }
+  .crowd .seat:nth-child(7) {
+    grid-column: 2;
+  }
+  .crowd .slots5 .seat:nth-child(3) {
+    grid-column: 5;
+  }
+  .crowd .slots5 .seat:nth-child(4) {
+    grid-column: 6;
+  }
+  .crowd .slots5 .seat:nth-child(5) {
+    grid-column: 7;
+  }
+}
+@media (min-width: 741px) and (max-height: 520px) and (orientation: landscape) {
+  .campScene.crowd .roster .figure {
+    width: 38px;
+  }
+  .campScene.crowd .roster .plate {
+    min-height: 38px;
+    padding: 3px;
+  }
+  .campScene.crowd .roster {
+    row-gap: 9px;
+  }
+  .campScene.crowd .campBottom {
+    margin-top: auto;
+  }
+  .campScene .playerTag span:not(.avatar) {
+    max-width: 17vw;
+  }
+  .campScene .rosterArea {
+    flex: 1;
+    display: flex;
+    align-items: end;
+    margin: auto 0 0;
+  }
+  .campScene .roster {
+    margin: auto auto 0;
+  }
+  .campScene:not(.crowd) .roster .figure {
+    width: min(21svh, 80px);
+  }
+  .campScene:not(.crowd) .campBottom {
+    margin-top: 6px;
+  }
+}
+
+.hiddenTab *,
+.hiddenTab *::after,
+.hiddenTab *::before {
+  animation-play-state: paused !important;
+}

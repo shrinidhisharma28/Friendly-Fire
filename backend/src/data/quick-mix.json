@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "qm-day-01",
+    "topic": "Everyday",
+    "prompt": "Which tool cuts paper?",
+    "options": [
+      "Spoon",
+      "Pillow",
+      "Towel",
+      "Scissors"
+    ],
+    "answer": 3,
+    "explanation": "Scissors cut with two blades."
+  },
+  {
+    "id": "qm-day-02",
+    "topic": "Everyday",
+    "prompt": "Which of these is an entrance to a room?",
+    "options": [
+      "Book",
+      "Door",
+      "Bottle",
+      "Envelope"
+    ],
+    "answer": 1,
+    "explanation": "A door covers an entrance."
+  },
+  {
+    "id": "qm-day-03",
+    "topic": "Everyday",
+    "prompt": "Which item keeps rain off your head?",
+    "options": [
+      "Umbrella",
+      "Belt",
+      "Slipper",
+      "Sock"
+    ],
+    "answer": 0,
+    "explanation": "An umbrella forms a waterproof cover."
+  },
+  {
+    "id": "qm-day-04",
+    "topic": "Everyday",
+    "prompt": "What do you brush your teeth with?",
+    "options": [
+      "Broom",
+      "Comb",
+      "Toothbrush",
+      "Whisk"
+    ],
+    "answer": 2,
+    "explanation": "A toothbrush cleans teeth."
+  },
+  {
+    "id": "qm-day-05",
+    "topic": "Everyday",
+    "prompt": "Which one tells time?",
+    "options": [
+      "Clock",
+      "Kettle",
+      "Plate",
+      "Fan"
+    ],
+    "answer": 0,
+    "explanation": "A clock shows the time."
+  },
+  {
+    "id": "qm-day-06",
+    "topic": "Everyday",
+    "prompt": "What turns water into ice?",
+    "options": [
+      "Boiling",
+      "Melting",
+      "Steaming",
+      "Freezing"
+    ],
+    "answer": 3,
+    "explanation": "Water becomes solid when it freezes."
+  },
+  {
+    "id": "qm-day-07",
+    "topic": "Everyday",
+    "prompt": "Which vehicle travels on rails?",
+    "options": [
+      "Taxi",
+      "Scooter",
+      "Train",
+      "Canoe"
+    ],
+    "answer": 2,
+    "explanation": "Train wheels run on rails."
+  },
+  {
+    "id": "qm-day-08",
+    "topic": "Everyday",
+    "prompt": "Which meal is usually eaten in the morning?",
+    "options": [
+      "Lunch",
+      "Breakfast",
+      "Dinner",
+      "Supper"
+    ],
+    "answer": 1,
+    "explanation": "Breakfast is the first meal after sleep."
+  },
+  {
+    "id": "qm-day-09",
+    "topic": "Everyday",
+    "prompt": "What do you wear on your hands?",
+    "options": [
+      "Socks",
+      "Gloves",
+      "Shoes",
+      "Cap"
+    ],
+    "answer": 1,
+    "explanation": "Gloves cover your hands."
+  },
+  {
+    "id": "qm-day-10",
+    "topic": "Everyday",
+    "prompt": "Which object shows your reflection most clearly?",
+    "options": [
+      "Brick",
+      "Carpet",
+      "Mirror",
+      "Tissue"
+    ],
+    "answer": 2,
+    "explanation": "A smooth mirror reflects light."
+  },
+  {
+    "id": "qm-day-11",
+    "topic": "Everyday",
+    "prompt": "What do you use to erase pencil marks?",
+    "options": [
+      "Eraser",
+      "Ruler",
+      "Stapler",
+      "Crayon"
+    ],
+    "answer": 0,
+    "explanation": "An eraser lifts graphite from paper."
+  },
+  {
+    "id": "qm-day-12",
+    "topic": "Everyday",
+    "prompt": "Which appliance keeps milk cold?",
+    "options": [
+      "Toaster",
+      "Oven",
+      "Kettle",
+      "Fridge"
+    ],
+    "answer": 3,
+    "explanation": "A fridge removes heat."
+  },
+  {
+    "id": "qm-day-13",
+    "topic": "Everyday",
+    "prompt": "Which tool measures length?",
+    "options": [
+      "Whistle",
+      "Clock",
+      "Ruler",
+      "Thermometer"
+    ],
+    "answer": 2,
+    "explanation": "Rulers show units of length."
+  },
+  {
+    "id": "qm-day-14",
+    "topic": "Everyday",
+    "prompt": "What fits a lock’s keyhole?",
+    "options": [
+      "Key",
+      "Stamp",
+      "Ribbon",
+      "Coin"
+    ],
+    "answer": 0,
+    "explanation": "A matching key opens the lock."
+  },
+  {
+    "id": "qm-day-15",
+    "topic": "Everyday",
+    "prompt": "Which of these is a musical instrument?",
+    "options": [
+      "Ladder",
+      "Pencil",
+      "Plate",
+      "Drum"
+    ],
+    "answer": 3,
+    "explanation": "A drum is a percussion instrument."
+  },
+  {
+    "id": "qm-day-16",
+    "topic": "Everyday",
+    "prompt": "What do you use to dry wet hands?",
+    "options": [
+      "Fork",
+      "Towel",
+      "Bottle",
+      "Key"
+    ],
+    "answer": 1,
+    "explanation": "A towel absorbs water."
+  },
+  {
+    "id": "qm-day-17",
+    "topic": "Everyday",
+    "prompt": "What do you blow out on a birthday cake?",
+    "options": [
+      "Candles",
+      "Berries",
+      "Nuts",
+      "Sprinkles"
+    ],
+    "answer": 0,
+    "explanation": "Birthday candles have flames to blow out."
+  },
+  {
+    "id": "qm-day-18",
+    "topic": "Everyday",
+    "prompt": "Which tool sweeps the floor?",
+    "options": [
+      "Pen",
+      "Broom",
+      "Whisk",
+      "Tape"
+    ],
+    "answer": 1,
+    "explanation": "A broom sweeps up dirt."
+  },
+  {
+    "id": "qm-day-19",
+    "topic": "Everyday",
+    "prompt": "Which item helps you see in the dark?",
+    "options": [
+      "Blanket",
+      "Scarf",
+      "Bucket",
+      "Torch"
+    ],
+    "answer": 3,
+    "explanation": "A torch shines a beam of light."
+  },
+  {
+    "id": "qm-day-20",
+    "topic": "Everyday",
+    "prompt": "Which item helps you see faraway objects?",
+    "options": [
+      "Headphones",
+      "Microphone",
+      "Binoculars",
+      "Gloves"
+    ],
+    "answer": 2,
+    "explanation": "Binoculars magnify the view."
+  },
+  {
+    "id": "qm-ani-01",
+    "topic": "Animals",
+    "prompt": "Which animal has a long trunk?",
+    "options": [
+      "Tiger",
+      "Deer",
+      "Elephant",
+      "Rabbit"
+    ],
+    "answer": 2,
+    "explanation": "Elephants use their trunks to grab things."
+  },
+  {
+    "id": "qm-ani-02",
+    "topic": "Animals",
+    "prompt": "Which insect makes honey?",
+    "options": [
+      "Moth",
+      "Bee",
+      "Flea",
+      "Mosquito"
+    ],
+    "answer": 1,
+    "explanation": "Honeybees turn nectar into honey."
+  },
+  {
+    "id": "qm-ani-03",
+    "topic": "Animals",
+    "prompt": "What is a baby dog called?",
+    "options": [
+      "Kitten",
+      "Calf",
+      "Cub",
+      "Puppy"
+    ],
+    "answer": 3,
+    "explanation": "A young dog is a puppy."
+  },
+  {
+    "id": "qm-ani-04",
+    "topic": "Animals",
+    "prompt": "Which bird is famous for its colourful tail fan?",
+    "options": [
+      "Crow",
+      "Duck",
+      "Peacock",
+      "Owl"
+    ],
+    "answer": 2,
+    "explanation": "Peacocks spread their long display feathers."
+  },
+  {
+    "id": "qm-ani-05",
+    "topic": "Animals",
+    "prompt": "Which animal usually has black stripes on orange fur?",
+    "options": [
+      "Tiger",
+      "Zebra",
+      "Panda",
+      "Leopard"
+    ],
+    "answer": 0,
+    "explanation": "Most tigers have orange coats with black stripes."
+  },
+  {
+    "id": "qm-ani-06",
+    "topic": "Animals",
+    "prompt": "Which creature spins a web to catch flies?",
+    "options": [
+      "Frog",
+      "Spider",
+      "Bat",
+      "Lizard"
+    ],
+    "answer": 1,
+    "explanation": "Many spiders catch insects with silk webs."
+  },
+  {
+    "id": "qm-ani-07",
+    "topic": "Animals",
+    "prompt": "Which animal hatches as a tadpole?",
+    "options": [
+      "Fish",
+      "Duck",
+      "Frog",
+      "Snake"
+    ],
+    "answer": 2,
+    "explanation": "A tadpole grows into a frog."
+  },
+  {
+    "id": "qm-ani-08",
+    "topic": "Animals",
+    "prompt": "Which mammal has wings and can fly?",
+    "options": [
+      "Bat",
+      "Rat",
+      "Cat",
+      "Fox"
+    ],
+    "answer": 0,
+    "explanation": "Bats are flying mammals."
+  },
+  {
+    "id": "qm-ani-09",
+    "topic": "Animals",
+    "prompt": "Which sea animal has eight arms?",
+    "options": [
+      "Dolphin",
+      "Penguin",
+      "Seal",
+      "Octopus"
+    ],
+    "answer": 3,
+    "explanation": "An octopus has eight arms."
+  },
+  {
+    "id": "qm-ani-10",
+    "topic": "Animals",
+    "prompt": "Which animal has a hard shell on its back?",
+    "options": [
+      "Rabbit",
+      "Crow",
+      "Turtle",
+      "Horse"
+    ],
+    "answer": 2,
+    "explanation": "A turtle has a protective shell."
+  },
+  {
+    "id": "qm-ani-11",
+    "topic": "Animals",
+    "prompt": "Which bird cannot fly?",
+    "options": [
+      "Penguin",
+      "Pigeon",
+      "Parrot",
+      "Eagle"
+    ],
+    "answer": 0,
+    "explanation": "Penguins use their wings to swim."
+  },
+  {
+    "id": "qm-ani-12",
+    "topic": "Animals",
+    "prompt": "Which animal says “meow”?",
+    "options": [
+      "Cow",
+      "Duck",
+      "Sheep",
+      "Cat"
+    ],
+    "answer": 3,
+    "explanation": "Cats meow to communicate."
+  },
+  {
+    "id": "qm-ani-13",
+    "topic": "Animals",
+    "prompt": "Which animal has a very long neck?",
+    "options": [
+      "Zebra",
+      "Giraffe",
+      "Lion",
+      "Panda"
+    ],
+    "answer": 1,
+    "explanation": "A long neck helps giraffes reach leaves."
+  },
+  {
+    "id": "qm-ani-14",
+    "topic": "Animals",
+    "prompt": "Which animal is commonly raised for wool?",
+    "options": [
+      "Sheep",
+      "Tiger",
+      "Crocodile",
+      "Hen"
+    ],
+    "answer": 0,
+    "explanation": "Sheep grow woolly coats."
+  },
+  {
+    "id": "qm-ani-15",
+    "topic": "Animals",
+    "prompt": "Which animal mainly eats bamboo?",
+    "options": [
+      "Lion",
+      "Giant panda",
+      "Shark",
+      "Wolf"
+    ],
+    "answer": 1,
+    "explanation": "Bamboo makes up most of a panda’s diet."
+  },
+  {
+    "id": "qm-ani-16",
+    "topic": "Animals",
+    "prompt": "Which animal carries its baby in a pouch?",
+    "options": [
+      "Goat",
+      "Horse",
+      "Otter",
+      "Kangaroo"
+    ],
+    "answer": 3,
+    "explanation": "A young kangaroo rides in a pouch."
+  },
+  {
+    "id": "qm-ani-17",
+    "topic": "Animals",
+    "prompt": "Which insect begins as a caterpillar?",
+    "options": [
+      "Ant",
+      "Cricket",
+      "Butterfly",
+      "Mosquito"
+    ],
+    "answer": 2,
+    "explanation": "A butterfly emerges from a chrysalis."
+  },
+  {
+    "id": "qm-ani-18",
+    "topic": "Animals",
+    "prompt": "Which animal breathes through gills as an adult?",
+    "options": [
+      "Whale",
+      "Dolphin",
+      "Otter",
+      "Goldfish"
+    ],
+    "answer": 3,
+    "explanation": "Goldfish take oxygen from water through gills."
+  },
+  {
+    "id": "qm-ani-19",
+    "topic": "Animals",
+    "prompt": "How many legs does an ant have?",
+    "options": [
+      "Four",
+      "Six",
+      "Eight",
+      "Ten"
+    ],
+    "answer": 1,
+    "explanation": "Ants are insects with six legs."
+  },
+  {
+    "id": "qm-ani-20",
+    "topic": "Animals",
+    "prompt": "What is a baby cat called?",
+    "options": [
+      "Kitten",
+      "Puppy",
+      "Lamb",
+      "Chick"
+    ],
+    "answer": 0,
+    "explanation": "A young cat is a kitten."
+  },
+  {
+    "id": "qm-num-01",
+    "topic": "Numbers and shapes",
+    "prompt": "What is 7 + 5?",
+    "options": [
+      "11",
+      "13",
+      "12",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "Seven plus five is twelve."
+  },
+  {
+    "id": "qm-num-02",
+    "topic": "Numbers and shapes",
+    "prompt": "What is 15 minus 6?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "answer": 1,
+    "explanation": "Fifteen minus six is nine."
+  },
+  {
+    "id": "qm-num-03",
+    "topic": "Numbers and shapes",
+    "prompt": "How many sides does a triangle have?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "A triangle has three straight sides."
+  },
+  {
+    "id": "qm-num-04",
+    "topic": "Numbers and shapes",
+    "prompt": "What is half of 18?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "Two nines make eighteen."
+  },
+  {
+    "id": "qm-num-05",
+    "topic": "Numbers and shapes",
+    "prompt": "How many corners does a square have?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "A square has four right angles."
+  },
+  {
+    "id": "qm-num-06",
+    "topic": "Numbers and shapes",
+    "prompt": "Which number is the smallest?",
+    "options": [
+      "29",
+      "21",
+      "19",
+      "17"
+    ],
+    "answer": 3,
+    "explanation": "Seventeen is less than the other three."
+  },
+  {
+    "id": "qm-num-07",
+    "topic": "Numbers and shapes",
+    "prompt": "What is 4 times 5?",
+    "options": [
+      "15",
+      "19",
+      "20",
+      "25"
+    ],
+    "answer": 2,
+    "explanation": "Four groups of five make twenty."
+  },
+  {
+    "id": "qm-num-08",
+    "topic": "Numbers and shapes",
+    "prompt": "Which of these numbers is even?",
+    "options": [
+      "14",
+      "11",
+      "13",
+      "17"
+    ],
+    "answer": 0,
+    "explanation": "Fourteen divides evenly by two."
+  },
+  {
+    "id": "qm-num-09",
+    "topic": "Numbers and shapes",
+    "prompt": "How many items are in a dozen?",
+    "options": [
+      "6",
+      "10",
+      "24",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "A dozen means twelve."
+  },
+  {
+    "id": "qm-num-10",
+    "topic": "Numbers and shapes",
+    "prompt": "What is 24 divided by 6?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Six times four is twenty-four."
+  },
+  {
+    "id": "qm-num-11",
+    "topic": "Numbers and shapes",
+    "prompt": "How many sides does a hexagon have?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "A hexagon has six sides."
+  },
+  {
+    "id": "qm-num-12",
+    "topic": "Numbers and shapes",
+    "prompt": "What is double 11?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "33"
+    ],
+    "answer": 1,
+    "explanation": "Eleven plus eleven is twenty-two."
+  },
+  {
+    "id": "qm-num-13",
+    "topic": "Numbers and shapes",
+    "prompt": "How many minutes are in half an hour?",
+    "options": [
+      "15",
+      "45",
+      "60",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "Half of sixty minutes is thirty."
+  },
+  {
+    "id": "qm-num-14",
+    "topic": "Numbers and shapes",
+    "prompt": "Which shape has no corners?",
+    "options": [
+      "Triangle",
+      "Square",
+      "Circle",
+      "Rectangle"
+    ],
+    "answer": 2,
+    "explanation": "A circle curves all the way round."
+  },
+  {
+    "id": "qm-num-15",
+    "topic": "Numbers and shapes",
+    "prompt": "Three chairs have four legs each. How many legs altogether?",
+    "options": [
+      "7",
+      "8",
+      "16",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "Three times four is twelve."
+  },
+  {
+    "id": "qm-num-16",
+    "topic": "Numbers and shapes",
+    "prompt": "How many tens make one hundred?",
+    "options": [
+      "5",
+      "10",
+      "20",
+      "100"
+    ],
+    "answer": 1,
+    "explanation": "Ten times ten makes a hundred."
+  },
+  {
+    "id": "qm-num-17",
+    "topic": "Numbers and shapes",
+    "prompt": "Which number comes just before 100?",
+    "options": [
+      "99",
+      "90",
+      "98",
+      "101"
+    ],
+    "answer": 0,
+    "explanation": "One less than one hundred is ninety-nine."
+  },
+  {
+    "id": "qm-num-18",
+    "topic": "Numbers and shapes",
+    "prompt": "Which number is the largest?",
+    "options": [
+      "29",
+      "89",
+      "92",
+      "79"
+    ],
+    "answer": 2,
+    "explanation": "Ninety-two is greater than the others."
+  },
+  {
+    "id": "qm-num-19",
+    "topic": "Numbers and shapes",
+    "prompt": "Which solid is shaped like a ball?",
+    "options": [
+      "Sphere",
+      "Cube",
+      "Cone",
+      "Pyramid"
+    ],
+    "answer": 0,
+    "explanation": "A sphere is round in every direction."
+  },
+  {
+    "id": "qm-num-20",
+    "topic": "Numbers and shapes",
+    "prompt": "How many socks are in three pairs?",
+    "options": [
+      "3",
+      "4",
+      "9",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "Each pair has two socks."
+  },
+  {
+    "id": "qm-wrd-01",
+    "topic": "Words",
+    "prompt": "Which word means the opposite of hot?",
+    "options": [
+      "Warm",
+      "Boiling",
+      "Cold",
+      "Heated"
+    ],
+    "answer": 2,
+    "explanation": "Hot and cold are opposites."
+  },
+  {
+    "id": "qm-wrd-02",
+    "topic": "Words",
+    "prompt": "What is the plural of foot?",
+    "options": [
+      "Feet",
+      "Foots",
+      "Feets",
+      "Foot"
+    ],
+    "answer": 0,
+    "explanation": "One foot becomes two feet."
+  },
+  {
+    "id": "qm-wrd-03",
+    "topic": "Words",
+    "prompt": "Which word rhymes with cake?",
+    "options": [
+      "Look",
+      "Cook",
+      "Luck",
+      "Lake"
+    ],
+    "answer": 3,
+    "explanation": "Cake and lake end in the same sound."
+  },
+  {
+    "id": "qm-wrd-04",
+    "topic": "Words",
+    "prompt": "Which English letter comes after G?",
+    "options": [
+      "F",
+      "J",
+      "H",
+      "I"
+    ],
+    "answer": 2,
+    "explanation": "The letters go F, G, H."
+  },
+  {
+    "id": "qm-wrd-05",
+    "topic": "Words",
+    "prompt": "Which of these letters is a vowel?",
+    "options": [
+      "E",
+      "K",
+      "P",
+      "T"
+    ],
+    "answer": 0,
+    "explanation": "E is a vowel."
+  },
+  {
+    "id": "qm-wrd-06",
+    "topic": "Words",
+    "prompt": "How many letters are in the word “jungle”?",
+    "options": [
+      "4",
+      "5",
+      "7",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "J, U, N, G, L and E make six."
+  },
+  {
+    "id": "qm-wrd-07",
+    "topic": "Words",
+    "prompt": "Which word means very big?",
+    "options": [
+      "Tiny",
+      "Huge",
+      "Short",
+      "Little"
+    ],
+    "answer": 1,
+    "explanation": "Huge means very large."
+  },
+  {
+    "id": "qm-wrd-08",
+    "topic": "Words",
+    "prompt": "What is the opposite of empty?",
+    "options": [
+      "Full",
+      "Clear",
+      "Bare",
+      "Hollow"
+    ],
+    "answer": 0,
+    "explanation": "An empty glass can be filled."
+  },
+  {
+    "id": "qm-wrd-09",
+    "topic": "Words",
+    "prompt": "Which word names a fruit?",
+    "options": [
+      "Chair",
+      "Mango",
+      "Glove",
+      "River"
+    ],
+    "answer": 1,
+    "explanation": "A mango is a fruit."
+  },
+  {
+    "id": "qm-wrd-10",
+    "topic": "Words",
+    "prompt": "Which word names a colour?",
+    "options": [
+      "Bridge",
+      "Clock",
+      "Basket",
+      "Purple"
+    ],
+    "answer": 3,
+    "explanation": "Purple is a colour."
+  },
+  {
+    "id": "qm-wrd-11",
+    "topic": "Words",
+    "prompt": "Which mark ends a direct question?",
+    "options": [
+      "Comma",
+      "Full stop",
+      "Question mark",
+      "Hyphen"
+    ],
+    "answer": 2,
+    "explanation": "A direct question ends with a question mark."
+  },
+  {
+    "id": "qm-wrd-12",
+    "topic": "Words",
+    "prompt": "What is the past tense of “go”?",
+    "options": [
+      "Goes",
+      "Going",
+      "Go",
+      "Went"
+    ],
+    "answer": 3,
+    "explanation": "We go today and went yesterday."
+  },
+  {
+    "id": "qm-wrd-13",
+    "topic": "Words",
+    "prompt": "Which word means to speak very softly?",
+    "options": [
+      "Shout",
+      "Whisper",
+      "Yell",
+      "Roar"
+    ],
+    "answer": 1,
+    "explanation": "A whisper is a very quiet voice."
+  },
+  {
+    "id": "qm-wrd-14",
+    "topic": "Words",
+    "prompt": "Which word starts with the same letter as “tiger”?",
+    "options": [
+      "Tree",
+      "Lion",
+      "River",
+      "Grass"
+    ],
+    "answer": 0,
+    "explanation": "Tiger and tree both start with T."
+  },
+  {
+    "id": "qm-wrd-15",
+    "topic": "Words",
+    "prompt": "What is the opposite of “early”?",
+    "options": [
+      "Soon",
+      "First",
+      "Late",
+      "Quick"
+    ],
+    "answer": 2,
+    "explanation": "Late and early are opposites."
+  },
+  {
+    "id": "qm-wrd-16",
+    "topic": "Words",
+    "prompt": "What is the plural of mouse?",
+    "options": [
+      "Mice",
+      "Moose",
+      "Meese",
+      "Mouse"
+    ],
+    "answer": 0,
+    "explanation": "Two of these small animals are called mice."
+  },
+  {
+    "id": "qm-wrd-17",
+    "topic": "Words",
+    "prompt": "Which word rhymes with light?",
+    "options": [
+      "Left",
+      "Lift",
+      "Late",
+      "Night"
+    ],
+    "answer": 3,
+    "explanation": "Light and night have the same ending sound."
+  },
+  {
+    "id": "qm-wrd-18",
+    "topic": "Words",
+    "prompt": "What does “rapid” mean?",
+    "options": [
+      "Quiet",
+      "Heavy",
+      "Fast",
+      "Slow"
+    ],
+    "answer": 2,
+    "explanation": "Rapid means fast."
+  },
+  {
+    "id": "qm-wrd-19",
+    "topic": "Words",
+    "prompt": "Which letter comes last in the English alphabet?",
+    "options": [
+      "X",
+      "Z",
+      "Y",
+      "W"
+    ],
+    "answer": 1,
+    "explanation": "The alphabet ends with X, Y, Z."
+  },
+  {
+    "id": "qm-wrd-20",
+    "topic": "Words",
+    "prompt": "Which word names a place to borrow books?",
+    "options": [
+      "Bakery",
+      "Library",
+      "Cinema",
+      "Garage"
+    ],
+    "answer": 1,
+    "explanation": "Libraries lend books to readers."
+  },
+  {
+    "id": "qm-wld-01",
+    "topic": "Our world",
+    "prompt": "Which planet do we live on?",
+    "options": [
+      "Mars",
+      "Venus",
+      "Earth",
+      "Saturn"
+    ],
+    "answer": 2,
+    "explanation": "Earth is our home planet."
+  },
+  {
+    "id": "qm-wld-02",
+    "topic": "Our world",
+    "prompt": "What is the closest star to Earth?",
+    "options": [
+      "The Sun",
+      "Polaris",
+      "Sirius",
+      "Vega"
+    ],
+    "answer": 0,
+    "explanation": "The Sun is our nearest star."
+  },
+  {
+    "id": "qm-wld-03",
+    "topic": "Our world",
+    "prompt": "Which planet is called the Red Planet?",
+    "options": [
+      "Mercury",
+      "Jupiter",
+      "Earth",
+      "Mars"
+    ],
+    "answer": 3,
+    "explanation": "Rust gives Mars its reddish colour."
+  },
+  {
+    "id": "qm-wld-04",
+    "topic": "Our world",
+    "prompt": "Which direction does the Sun generally rise in?",
+    "options": [
+      "West",
+      "East",
+      "North",
+      "South"
+    ],
+    "answer": 1,
+    "explanation": "Earth rotates eastward."
+  },
+  {
+    "id": "qm-wld-05",
+    "topic": "Our world",
+    "prompt": "Which is the largest ocean on Earth?",
+    "options": [
+      "Pacific",
+      "Atlantic",
+      "Indian",
+      "Arctic"
+    ],
+    "answer": 0,
+    "explanation": "The Pacific covers the most area."
+  },
+  {
+    "id": "qm-wld-06",
+    "topic": "Our world",
+    "prompt": "What is Earth's natural satellite called?",
+    "options": [
+      "The Sun",
+      "The Moon",
+      "Mars",
+      "Venus"
+    ],
+    "answer": 1,
+    "explanation": "The Moon orbits Earth."
+  },
+  {
+    "id": "qm-wld-07",
+    "topic": "Our world",
+    "prompt": "How many days are in a week?",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "A week lasts seven days."
+  },
+  {
+    "id": "qm-wld-08",
+    "topic": "Our world",
+    "prompt": "Which month comes right after April?",
+    "options": [
+      "March",
+      "June",
+      "May",
+      "July"
+    ],
+    "answer": 2,
+    "explanation": "May follows April."
+  },
+  {
+    "id": "qm-wld-09",
+    "topic": "Our world",
+    "prompt": "Which day comes just before Friday?",
+    "options": [
+      "Wednesday",
+      "Saturday",
+      "Sunday",
+      "Thursday"
+    ],
+    "answer": 3,
+    "explanation": "Thursday is the day before Friday."
+  },
+  {
+    "id": "qm-wld-10",
+    "topic": "Our world",
+    "prompt": "How many months are in a year?",
+    "options": [
+      "10",
+      "12",
+      "11",
+      "13"
+    ],
+    "answer": 1,
+    "explanation": "A calendar year has twelve months."
+  },
+  {
+    "id": "qm-wld-11",
+    "topic": "Our world",
+    "prompt": "What is rain made of?",
+    "options": [
+      "Water drops",
+      "Dust",
+      "Sand",
+      "Smoke"
+    ],
+    "answer": 0,
+    "explanation": "Rain is liquid water falling from clouds."
+  },
+  {
+    "id": "qm-wld-12",
+    "topic": "Our world",
+    "prompt": "Which part of a plant absorbs water from soil?",
+    "options": [
+      "Flowers",
+      "Fruit",
+      "Roots",
+      "Petals"
+    ],
+    "answer": 2,
+    "explanation": "Roots take up water from soil."
+  },
+  {
+    "id": "qm-wld-13",
+    "topic": "Our world",
+    "prompt": "What do plants use as energy for photosynthesis?",
+    "options": [
+      "Light",
+      "Sound",
+      "Wind",
+      "Gravity"
+    ],
+    "answer": 0,
+    "explanation": "Plants use light to make food."
+  },
+  {
+    "id": "qm-wld-14",
+    "topic": "Our world",
+    "prompt": "Which gas do our cells use to release energy from food?",
+    "options": [
+      "Helium",
+      "Neon",
+      "Argon",
+      "Oxygen"
+    ],
+    "answer": 3,
+    "explanation": "Our cells need oxygen to release energy."
+  },
+  {
+    "id": "qm-wld-15",
+    "topic": "Our world",
+    "prompt": "What can appear when sunlight passes through raindrops?",
+    "options": [
+      "Earthquake",
+      "Volcano",
+      "Rainbow",
+      "Eclipse"
+    ],
+    "answer": 2,
+    "explanation": "Raindrops split sunlight into colours."
+  },
+  {
+    "id": "qm-wld-16",
+    "topic": "Our world",
+    "prompt": "What do we call a very dry region?",
+    "options": [
+      "Rainforest",
+      "Desert",
+      "Swamp",
+      "Pond"
+    ],
+    "answer": 1,
+    "explanation": "Deserts receive very little precipitation."
+  },
+  {
+    "id": "qm-wld-17",
+    "topic": "Our world",
+    "prompt": "Which continent is India in?",
+    "options": [
+      "Europe",
+      "Asia",
+      "Africa",
+      "Australia"
+    ],
+    "answer": 1,
+    "explanation": "India is in South Asia."
+  },
+  {
+    "id": "qm-wld-18",
+    "topic": "Our world",
+    "prompt": "How many hours are in a standard day?",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "A standard day lasts twenty-four hours."
+  },
+  {
+    "id": "qm-wld-19",
+    "topic": "Our world",
+    "prompt": "In a four-season year, which season follows spring?",
+    "options": [
+      "Summer",
+      "Autumn",
+      "Winter",
+      "Spring"
+    ],
+    "answer": 0,
+    "explanation": "In a four-season cycle, summer follows spring."
+  },
+  {
+    "id": "qm-wld-20",
+    "topic": "Our world",
+    "prompt": "Which planet is famous for its large bright rings?",
+    "options": [
+      "Earth",
+      "Mars",
+      "Venus",
+      "Saturn"
+    ],
+    "answer": 3,
+    "explanation": "Saturn has a spectacular ring system."
+  }
+]

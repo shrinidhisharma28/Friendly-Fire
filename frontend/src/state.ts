@@ -8,6 +8,7 @@ export const socket = io(import.meta.env.VITE_SOCKET_URL || location.origin, {
 })
 type State = {
   me: User | null
+  connection: 'restoring' | 'connecting' | 'connected' | 'lost' | 'guest'
   online: boolean
   room: RoomView | null
   ready: boolean
@@ -17,6 +18,7 @@ type State = {
 }
 export const useStore = create<State>(() => ({
   me: null,
+  connection: localStorage.session ? 'restoring' : 'guest',
   online: false,
   room: null,
   ready: false,
@@ -28,7 +30,13 @@ const update = useStore.setState,
   get = useStore.getState
 let ctx: AudioContext | undefined
 export function tone(key: 'click' | 'move' | 'warning' | 'win' | 'loss' | 'chat') {
-  if (!get().sound || !window.AudioContext) return
+  if (
+    !navigator.userActivation?.hasBeenActive ||
+    document.hidden ||
+    !get().sound ||
+    !window.AudioContext
+  )
+    return
   try {
     ctx ??= new AudioContext()
     if (ctx.state !== 'running') {
@@ -69,13 +77,13 @@ export async function api<T>(
       Authorization: 'Bearer ' + (localStorage.session || ''),
     },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(60000),
   })
   const obj = await response.json()
   if (response.status === 401) {
     localStorage.removeItem('session')
     socket.disconnect()
-    update({ me: null, room: null, online: false })
+    update({ me: null, room: null, online: false, connection: 'guest' })
   }
   if (!response.ok) throw Error(obj.error || 'Service unavailable.')
   return obj.data
@@ -92,6 +100,7 @@ export function login(me: User, token?: string) {
   document.body.dataset.theme = me.prefs.appearance
   update({ me, sound: me.prefs.sound })
   if (!socket.connected) {
+    update({ connection: 'connecting' })
     socket.auth = { token: localStorage.session }
     socket.connect()
   }
@@ -133,13 +142,18 @@ export function act(action: Action) {
         : r.game === 'hands'
           ? 'submit-choice'
           : 'make-move'
-  void send(event, { matchId: r.matchId, seq: r.seq, action })
+  return send(event, { matchId: r.matchId, seq: r.seq, action })
 }
 export function initialize() {
   function click(e: MouseEvent) {
     if ((e.target as HTMLElement).closest('button,a')) tone('click')
   }
   document.addEventListener('click', click)
+  function visibility() {
+    document.body.classList.toggle('hiddenTab', document.hidden)
+  }
+  document.addEventListener('visibilitychange', visibility)
+  visibility()
   function latency() {
     if (socket.connected) {
       const t = performance.now()
@@ -152,9 +166,9 @@ export function initialize() {
   socket.on('connect', () => {
     latency()
   })
-  socket.on('disconnect', () => update({ online: false }))
+  socket.on('disconnect', () => update({ online: false, connection: 'lost' }))
   socket.on('connect_error', (e) => {
-    update({ online: false })
+    update({ online: false, connection: 'lost' })
     if (!socket.active) toast.error(e.message, { id: 'connection' })
   })
   socket.on('error-message', (e) => toast.error(e))
@@ -169,7 +183,7 @@ export function initialize() {
   socket.on('room-data', (room: RoomView | null) => {
     const old = get().room
     // Wait for the initial room snapshot before routing a returning player.
-    update({ online: true, room, received: performance.now() })
+    update({ online: true, connection: 'connected', room, received: performance.now() })
     if (room?.gameView && old?.revision !== room.revision) {
       const v = room.gameView
       if (v.winners && !old?.gameView?.winners)
@@ -183,20 +197,26 @@ export function initialize() {
       else if (!v.winners) tone('move')
     }
   })
-  const init = async () => {
-    try {
-      if (localStorage.session) login(await api<User>('users/me'))
-    } catch (e) {
-      failure(e)
-    } finally {
-      update({ ready: true })
-    }
-  }
-  void init()
+  void restore()
   return () => {
     document.removeEventListener('click', click)
+    document.removeEventListener('visibilitychange', visibility)
     clearInterval(ping)
     socket.removeAllListeners()
     socket.disconnect()
+  }
+}
+
+export async function restore() {
+  try {
+    if (localStorage.session) {
+      update({ connection: 'restoring' })
+      login(await api<User>('users/me'))
+    }
+  } catch (e) {
+    if (localStorage.session) update({ connection: 'lost' })
+    failure(e)
+  } finally {
+    update({ ready: true })
   }
 }

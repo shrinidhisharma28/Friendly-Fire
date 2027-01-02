@@ -164,8 +164,8 @@ export const games = {
     {
       rounds: [5, 10, 20],
       difficulty: ['Easy', 'Medium', 'Hard'],
-      category: ['Mixed', ...topics],
-      timer: [15, 10, 20, 30],
+      category: ['Quick Mix', 'Mixed', ...topics],
+      timer: [8, 10, 15, 20, 30],
     },
   ),
   color: game(

@@ -147,7 +147,8 @@ export function createApp(repo = new Repository()) {
   app.use('/api', (_, res) => res.status(404).json({ error: 'Not found.' }))
   const root = resolve('frontend/dist')
   app.use(express.static(root))
-  app.get('/{*path}', (_, res) => res.sendFile(resolve(root, 'index.html')))
+  // Keep the SPA fallback relative to the build root, even in a hidden workspace.
+  app.get('/{*path}', (_, res) => res.sendFile('index.html', { root }))
   const errors: ErrorRequestHandler = (err, _req, res, _next) => {
     const bad = err.status === 400 || err.status === 413
     res

@@ -70,6 +70,7 @@ type Room = Omit<RoomView, 'gameView' | 'seq' | 'paused'> & {
   last: number
   engine: Game | null
   versions: number[]
+  lastQuiz?: string[]
 }
 const member = (u: User): Player => ({
   id: u.id,
@@ -85,7 +86,10 @@ function configure(id: Id, c: number, s: Settings) {
   check(c <= def.max, 'Invalid capacity.')
   for (const [k, v] of Object.entries(s))
     check(Object.hasOwn(def.options, k) && def.options[k].includes(v), 'Invalid settings.')
-  return { ...defaults(id), ...s }
+  const merged = { ...defaults(id), ...s }
+  if (id === 'quiz' && merged.category === 'Quick Mix')
+    check(merged.difficulty === 'Easy', 'Quick Mix uses Easy difficulty.')
+  return merged
 }
 export class Rooms {
   rooms = new Map<string, Room>()
@@ -365,7 +369,11 @@ export class Rooms {
     this.changed(r, turn, phase)
   }
   start(r: Room, rematch = false) {
-    r.engine = new registry[r.game](r.players.length, r.settings)
+    if (r.game === 'quiz') {
+      const quiz = new registry.quiz(r.players.length, r.settings, r.lastQuiz)
+      r.lastQuiz = quiz.questionIds
+      r.engine = quiz
+    } else r.engine = new registry[r.game](r.players.length, r.settings)
     r.matchId = randomUUID()
     r.votes = []
     r.versions = r.players.map(() => 0)

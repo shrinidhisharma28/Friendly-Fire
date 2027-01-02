@@ -1,48 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  Cat,
-  Dog,
-  Rabbit,
-  Bird,
-  Snail,
-  Turtle,
-  Ghost,
-  Bot,
-  Fish,
-  Squirrel,
-  Panda,
-  Origami,
-  ChevronLeft,
-  X,
-  UsersRound,
-  ArrowUpRight,
-  Volume2,
-  VolumeX,
-} from 'lucide-react'
+import { ChevronLeft, X, UsersRound, Volume2, VolumeX } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { games, colors, type Id } from '@ff/shared'
+import { games, type Id } from '@ff/shared'
 import { useStore, prefs, api } from './state'
-export const avatars = [
-  Cat,
-  Bot,
-  Ghost,
-  Rabbit,
-  Dog,
-  Bird,
-  Fish,
-  Turtle,
-  Panda,
-  Snail,
-  Squirrel,
-  Origami,
-]
-export function Avatar({ i, size = 38 }: { i: number; size?: number }) {
-  const Icon = avatars[i],
-    color = colors[i % colors.length]
+import atlas from './animals.json'
+export const avatars = atlas.frames
+export function Avatar({ i, size = 38 }: { i: number; size?: number | string }) {
+  const { x, y, w, h } = avatars[i] ?? avatars[0]
   return (
-    <span className="avatar" style={{ width: size, height: size, background: color + '22', color }}>
-      <Icon size={size * 0.6} />
-    </span>
+    <span
+      aria-hidden="true"
+      className="avatar"
+      style={{
+        width: size,
+        height: size,
+        backgroundImage: 'url(/jungle/animals.webp)',
+        backgroundSize: (atlas.width / w) * 100 + '% ' + (atlas.height / h) * 100 + '%',
+        backgroundPosition:
+          (x / (atlas.width - w)) * 100 + '% ' + (y / (atlas.height - h)) * 100 + '%',
+      }}
+    />
   )
 }
 export function Sound() {
@@ -58,20 +35,15 @@ export function Sound() {
   )
 }
 export function Art({ n }: { n: number }) {
-  const cols = n < 4 ? 2 : 4,
-    rows = n < 4 ? 2 : 3,
-    k = n < 4 ? n : n - 4
+  // The artwork follows registry order rather than the legacy image numbers.
+  const slot = [0, 6, 13, 8, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 14, 15, 16, 17][n]
+  const index = slot % 6
   return (
-    <div className="art">
+    <div className="art" aria-hidden="true">
       <div
         style={{
-          backgroundImage: 'url(/' + (n < 4 ? 'featured' : 'arcade') + '.webp)',
-          backgroundSize: cols * 100 + '% ' + rows * 100 + '%',
-          backgroundPosition:
-            ((k % cols) / (cols - 1)) * 100 +
-            '% ' +
-            (Math.floor(k / cols) / (rows - 1)) * 100 +
-            '%',
+          backgroundImage: 'url(/jungle/games' + Math.floor(slot / 6) + '.webp)',
+          backgroundPosition: (index % 3) * 50 + '% ' + (index > 2 ? 100 : 0) + '%',
         }}
       />
     </div>
@@ -79,22 +51,19 @@ export function Art({ n }: { n: number }) {
 }
 export const count = (id: Id) =>
   games[id].max === 2 ? '2 players' : '2–' + games[id].max + ' players'
-export function Card({ id, featured = false }: { id: Id; featured?: boolean }) {
+export function Card({ id }: { id: Id }) {
   const g = games[id]
   return (
     <Link to={'/game/' + id} className="gamecard">
       <Art n={g.image} />
       <div className="cardinfo">
-        <div className="flex items-center justify-between">
-          <h3>{g.name}</h3>
-          <ArrowUpRight size={19} />
-        </div>
-        {!featured && <p>{g.summary}</p>}
+        <h3>{g.name}</h3>
         <small>
           <UsersRound size={15} />
           {count(id)}
         </small>
       </div>
+      <p>{g.summary}</p>
     </Link>
   )
 }
@@ -128,7 +97,7 @@ export function Modal({
     return () => el.close()
   }, [])
   return (
-    <dialog ref={ref} className="panel" onCancel={close}>
+    <dialog ref={ref} aria-label={title} className="panel" onCancel={close}>
       <div className="row">
         <h2>{title}</h2>
         <button className="icon" onClick={close} aria-label="Close">
@@ -161,6 +130,8 @@ export function Loading({ error }: { error?: string }) {
   return error ? (
     <p role="alert">{error}</p>
   ) : (
-    <div className="skeleton" role="status" aria-label="Loading" />
+    <div className="skeleton center" role="status" aria-label="Loading">
+      <img src="/jungle/crest.webp" alt="" width="64" />
+    </div>
   )
 }

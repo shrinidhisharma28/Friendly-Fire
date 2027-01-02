@@ -47,7 +47,9 @@ export function Leaderboard() {
   return (
     <div className="wrap page stack">
       <div className="row gap-4 flex-wrap">
-        <h1>Leaderboard</h1>
+        <h1>
+          <Trophy className="accent" /> Leaderboard
+        </h1>
         <select
           aria-label="Game leaderboard"
           className="fit"
@@ -91,7 +93,10 @@ export function Profile() {
       <Back />
       <div className="columns">
         <div className="stack">
-          <h1>Player profile</h1>
+          <h1 className="journalName">
+            <Avatar i={me.avatar} size={60} />
+            Ranger’s journal
+          </h1>
           {data ? (
             <>
               <section className="panel stack">

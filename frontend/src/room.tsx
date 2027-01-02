@@ -1,28 +1,23 @@
 import { useEffect, useState, useRef, lazy, Suspense, type ComponentType } from 'react'
 import { motion } from 'framer-motion'
 import {
-  Copy,
-  Link2,
   LogOut,
   Send,
   Crown,
-  Check,
-  Settings2,
   BookOpen,
   Timer,
   Wifi,
   Trophy,
   RotateCcw,
-  Play,
   MessageCircle,
   UsersRound,
 } from 'lucide-react'
-import toast from 'react-hot-toast'
+import { Camp } from './camp'
 import { useNavigate } from 'react-router-dom'
 import { type RoomView, type User, type Id, colors, games, symbols } from '@ff/shared'
-import { Avatar, Loading, Modal } from './common'
+import { Avatar, Loading, Modal, Sound } from './common'
 import { useStore, send, tone } from './state'
-import { Setup, option } from './setup'
+import { Setup } from './setup'
 import type { Props } from './games/types'
 const modules = import.meta.glob('./games/*.tsx')
 const boards = Object.fromEntries(
@@ -97,6 +92,19 @@ function Clock({ r }: { r: RoomView }) {
   useEffect(() => {
     if (sec !== null && sec <= 3 && sec > 0 && !r.paused) tone('warning')
   }, [sec, r.paused])
+  if (r.game === 'quiz' && sec !== null)
+    return (
+      <div className="quizClock">
+        <span>{sec}s</span>
+        <progress
+          aria-label="Time remaining"
+          value={sec}
+          max={
+            v.phase === 'Reveal' ? (r.settings.category === 'Quick Mix' ? 2 : 5) : +r.settings.timer
+          }
+        />
+      </div>
+    )
   return sec === null ? null : (
     <b className="clock">
       <Timer size={17} />
@@ -117,6 +125,9 @@ function Result({ r, i, leave }: { r: RoomView; i: number; leave: () => void }) 
     <section className="panel stack result">
       <motion.div initial={{ scale: 0.6 }} animate={{ scale: 1 }} className="center">
         <Trophy size={38} color="#fbbf24" />
+        {r.players.map((p, j) =>
+          !w.length || w.includes(j) ? <Avatar key={p.id} i={p.avatar} size={60} /> : null,
+        )}
       </motion.div>
       <h2>
         {w.length
@@ -130,7 +141,7 @@ function Result({ r, i, leave }: { r: RoomView; i: number; leave: () => void }) 
         <div key={id}>
           <div className="row item">
             <b style={{ color: colors[j] }}>
-              {rank + 1}. {name}
+              <Avatar i={r.players[j].avatar} size={34} /> {rank + 1}. {name}
             </b>
             <small>{v.metrics[j]}</small>
             <b>{v.points[j]} pts</b>
@@ -185,20 +196,11 @@ export function Room({ room: r, me }: { room: RoomView; me: User }) {
     nav = useNavigate(),
     { latency, online } = useStore()
   const i = r.players.findIndex((p) => p.id === me.id),
-    host = r.host === me.id,
     g = games[r.game],
     v = r.gameView,
     Board = boards[r.game]
   const leave = async () => {
     if (await send('leave-room')) nav('/lobby', { replace: true })
-  }
-  async function copy(t: string) {
-    try {
-      await navigator.clipboard.writeText(t)
-      toast.success('Copied')
-    } catch {
-      set(t)
-    }
   }
   const close = () => set('')
   useEffect(() => {
@@ -206,90 +208,51 @@ export function Room({ room: r, me }: { room: RoomView; me: User }) {
     window.scrollTo(0, 0)
   }, [r.matchId, r.status === 'FINISHED'])
   if (i < 0) return <Loading />
-  const mine = r.players[i],
-    finished = r.status === 'FINISHED'
+  const finished = r.status === 'FINISHED'
   return (
-    <div className="wrap page room">
-      <div className="row flex-wrap gap-3">
-        <div>
-          <small className="live">
-            <Wifi size={15} />
-            {online ? 'Connected · ' + latency + ' ms' : 'Offline'} · {r.code}
-          </small>
-          <h1>{g.name}</h1>
-        </div>
-        <div className="actions">
-          <button className="btn compact secondary" onClick={() => set('rules')}>
-            <BookOpen size={16} />
-            Rules
-          </button>
-          <button className="btn compact secondary" onClick={() => set('leave')}>
-            <LogOut size={16} />
-            Leave Room
-          </button>
-        </div>
-      </div>
-      <div className="columns">
-        <div className="stack">
-          {!v ? (
-            <section className="panel stack">
-              <div className="row">
-                <h2>Waiting Room</h2>
-                {host && (
-                  <button className="icon" aria-label="Room settings" onClick={() => set('edit')}>
-                    <Settings2 />
-                  </button>
-                )}
-              </div>
-              <div className="invite">
-                <small>ROOM CODE</small>
-                <button className="code" aria-label="Copy room code" onClick={() => copy(r.code)}>
-                  {r.code}
-                  <Copy size={22} />
-                </button>
-                <button className="text" onClick={() => copy(location.origin + '/join/' + r.code)}>
-                  <Link2 size={17} /> Copy invite link
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {Object.entries(r.settings).map(([k, v]) => (
-                  <span key={k} className="badge">
-                    {k} · {option(k, v, r.game)}
-                  </span>
-                ))}
-              </div>
-              <p>{g.rules}</p>
-              <div className="actions">
-                <button
-                  className={'btn ' + (mine.ready ? 'secondary' : '')}
-                  onClick={() => send('player-ready', { ready: !mine.ready })}
-                >
-                  <Check />
-                  {mine.ready ? 'Unready' : 'Ready Up'}
-                </button>
-                {host && (
-                  <button
-                    className="btn"
-                    onClick={() => send('start-game')}
-                    disabled={r.status !== 'READY'}
-                  >
-                    <Play size={16} /> Start Game
-                  </button>
-                )}
-              </div>
-              <small>
-                {r.status === 'READY'
-                  ? host
-                    ? 'Everyone is ready.'
-                    : 'Waiting for the host to start.'
-                  : 'At least two players must join and everyone must be ready.'}
+    <>
+      {!v ? (
+        <Camp r={r} i={i} open={set} chatOpen={modal === 'chat'} />
+      ) : (
+        <div className={'wrap page room ' + (r.game === 'quiz' ? 'quizRoom' : '')}>
+          <div className="row flex-wrap gap-3">
+            <div>
+              <small className="live">
+                <Wifi size={15} />
+                {online ? 'Connected · ' + latency + ' ms' : 'Offline'} · {r.code}
               </small>
-            </section>
-          ) : (
-            <>
+              <h1>{g.name}</h1>
+            </div>
+            <div className="actions">
+              <Sound />
+              <button className="btn compact secondary" onClick={() => set('rules')}>
+                <BookOpen size={16} />
+                Rules
+              </button>
+              <button className="btn compact secondary" onClick={() => set('leave')}>
+                <LogOut size={16} />
+                Leave Room
+              </button>
+            </div>
+          </div>
+          <div className="columns">
+            <div className="stack">
               {finished && <Result r={r} i={i} leave={leave} />}
               <section className="panel stack boardPanel">
-                <div className="row">
+                {r.game === 'quiz' && !finished && (
+                  <div className="quizTeam">
+                    {r.players
+                      .filter((_, k) => r.players.length <= 4 || k === i)
+                      .map((p) => (
+                        <div key={p.id}>
+                          <Avatar i={p.avatar} size={68} />
+                          <span>{p.name}</span>
+                        </div>
+                      ))}
+                    {r.players.length > 4 && <a href="#score">+{r.players.length - 1} players</a>}
+                  </div>
+                )}
+                <div className="row gameStatus">
                   <strong>
                     {finished
                       ? 'Final board'
@@ -304,7 +267,11 @@ export function Room({ room: r, me }: { room: RoomView; me: User }) {
                               : r.players[v.turn].name + '’s turn'}
                   </strong>
                   <div className="flex items-center gap-3">
-                    {r.settings.rounds && <small>Round {v.round}</small>}
+                    {r.settings.rounds && (
+                      <small>
+                        Round {v.round} / {r.settings.rounds}
+                      </small>
+                    )}
                     <Clock r={r} />
                   </div>
                 </div>
@@ -314,68 +281,72 @@ export function Room({ room: r, me }: { room: RoomView; me: User }) {
                   </Suspense>
                 </fieldset>
               </section>
-            </>
-          )}
-        </div>
-        <aside className="stack">
-          <section className="panel stack">
-            <div className="row">
-              <h3>
-                <UsersRound size={19} />
-                {v ? 'Scoreboard' : 'Players'}
-              </h3>
-              <small>
-                {r.players.filter((p) => !p.departed).length} / {r.capacity}
-              </small>
             </div>
-            {r.players.map((p, j) => (
-              <div className="row" key={p.id}>
-                <div className="flex gap-2 items-center">
-                  <Avatar i={p.avatar} />
-                  <div>
-                    <b className="name">
-                      {p.name}
-                      {p.id === me.id ? ' (you)' : ''}
-                      {p.id === r.host && <Crown size={14} color="#fbbf24" />}
-                    </b>
-                    <small style={{ color: colors[j] }}>
-                      {symbols[j]}{' '}
-                      {p.departed
-                        ? 'Left'
-                        : !p.online
-                          ? 'Reconnecting'
-                          : v
-                            ? v.metrics[j] || 'Playing'
-                            : p.ready
-                              ? 'Ready'
-                              : 'Waiting'}
-                    </small>
+            <aside className="stack" id="score">
+              <section className="panel stack">
+                <div className="row">
+                  <h3>
+                    <UsersRound size={19} />
+                    {v ? 'Scoreboard' : 'Players'}
+                  </h3>
+                  <small>
+                    {r.players.filter((p) => !p.departed).length} / {r.capacity}
+                  </small>
+                </div>
+                {r.players.map((p, j) => (
+                  <div className="row" key={p.id}>
+                    <div className="flex gap-2 items-center">
+                      <Avatar i={p.avatar} />
+                      <div>
+                        <b className="name">
+                          {p.name}
+                          {p.id === me.id ? ' (you)' : ''}
+                          {p.id === r.host && <Crown size={14} color="#fbbf24" />}
+                        </b>
+                        <small style={{ color: colors[j] }}>
+                          {symbols[j]}{' '}
+                          {p.departed
+                            ? 'Left'
+                            : !p.online
+                              ? 'Reconnecting'
+                              : v
+                                ? v.metrics[j] || 'Playing'
+                                : p.ready
+                                  ? 'Ready'
+                                  : 'Waiting'}
+                        </small>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      {v && <b>{v.points[j]} pts</b>}
+                      <small>Room · {p.score}</small>
+                    </div>
                   </div>
-                </div>
-                <div className="text-right">
-                  {v && <b>{v.points[j]} pts</b>}
-                  <small>Room · {p.score}</small>
-                </div>
-              </div>
-            ))}
-          </section>
-          <Chat room={r} />
-        </aside>
-      </div>
+                ))}
+              </section>
+              <Chat room={r} />
+            </aside>
+          </div>
+        </div>
+      )}
       {modal && (
         <Modal
           title={
-            modal === 'edit'
-              ? 'Room settings'
-              : modal === 'rules'
-                ? 'How to play'
-                : modal === 'leave'
-                  ? 'Leave room?'
-                  : 'Copy invitation'
+            modal === 'chat'
+              ? 'Camp chat'
+              : modal === 'edit'
+                ? 'Room settings'
+                : modal === 'rules'
+                  ? 'How to play'
+                  : modal === 'leave'
+                    ? 'Leave room?'
+                    : 'Copy invitation'
           }
           close={close}
         >
-          {modal === 'edit' ? (
+          {modal === 'chat' ? (
+            <Chat room={r} />
+          ) : modal === 'edit' && r.host === me.id ? (
             <Setup id={r.game} edit done={close} />
           ) : modal === 'rules' ? (
             <p>{g.rules}</p>
@@ -387,10 +358,10 @@ export function Room({ room: r, me }: { room: RoomView; me: User }) {
               </button>
             </div>
           ) : (
-            <input readOnly onFocus={(e) => e.target.select()} value={modal} />
+            <p>Only the host can edit settings.</p>
           )}
         </Modal>
       )}
-    </div>
+    </>
   )
 }
